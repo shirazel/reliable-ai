@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>/* העמוד נפתח ביום המפגש. לצפייה מוקדמת: ?preview */
+const LOCK=false; /* כרגע פתוח. כדי לנעול עד יום המפגש: true */
+if(LOCK&&Date.now()<Date.parse('2026-12-21T16:00:00+02:00')&&!location.search.includes('preview'))location.replace('index.html');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפגש 1 · כלי AI מבוססי מידע תקף ומהימן</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1B36;--line:rgba(255,255,255,.09);--text:#F2F3F5;--muted:#A3ABBA;--gold:#F2B53A;--green:#3DDC84;--red:#FF5A5F;--sky:#7CC8FF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#081429;font-family:'Heebo',sans-serif;direction:rtl;color:var(--text)}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1600px;height:900px;flex:0 0 auto;position:relative;overflow:hidden;background:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+#stage::before{content:'';position:absolute;width:1100px;height:700px;left:50%;top:-460px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse,rgba(242,181,58,.14),rgba(242,181,58,0) 65%);pointer-events:none}
+
+/* כותרת */
+header{position:absolute;top:26px;right:40px;left:40px;display:flex;align-items:center;gap:22px}
+header .face{width:74px;height:74px;border-radius:20px;overflow:hidden;box-shadow:0 0 28px -4px var(--gold);flex:0 0 auto}
+header .face img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+header h1{margin:0;font-size:40px;font-weight:900;line-height:1.1}
+header p{margin:4px 0 0;font-size:19px;color:var(--muted)}
+header .home{margin-right:auto;color:#C9CDD4;text-decoration:none;font-size:17px;font-weight:700;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 20px}
+header .home:hover{border-color:var(--gold);color:#fff}
+
+/* שלוש עמודות */
+.cols{position:absolute;top:132px;bottom:58px;right:40px;left:40px;display:grid;grid-template-columns:600px 320px 1fr;gap:30px}
+.col{border-radius:28px;padding:20px 20px 20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line)}
+.col.p2{border:2px solid rgba(242,181,58,.55);box-shadow:0 0 50px -24px var(--gold)}
+.col h2{margin:0;display:flex;align-items:center;gap:12px;font-size:24px;font-weight:900}
+.col h2 small{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:1px}
+.col h2 .tagn{background:rgba(255,255,255,.08);border-radius:10px;padding:2px 12px;font-size:16px;color:#C9CDD4}
+.col.p2 h2 .tagn{background:var(--gold);color:#111}
+.tiles{flex:1;display:grid;gap:14px;min-height:0}
+.p1 .tiles{grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr}
+.p1 .tile.big{grid-column:1/3}
+.p2 .tiles{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.p2 .tile.wide{grid-column:1/3}
+
+.tile{--c:var(--gold);position:relative;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:22px;padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:16px;text-align:right;color:var(--text);font:inherit;transition:.2s;min-height:0}
+.tile:hover{transform:translateY(-3px);border-color:var(--c);background:rgba(255,255,255,.06)}
+.tile .ic{width:62px;height:62px;border-radius:18px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 0 26px -6px var(--c)}
+.tile .ic svg{width:34px;height:34px;color:var(--c)}
+.tile b{display:block;font-size:23px;font-weight:800;line-height:1.15}
+.tile span{display:block;margin-top:4px;font-size:16px;color:var(--muted);line-height:1.35}
+.p2 .tile{flex-direction:column;justify-content:center;text-align:center}
+.p2 .tile .ic{width:74px;height:74px}
+.p2 .tile .ic svg{width:40px;height:40px}
+.tile.big .ic{width:80px;height:80px}.tile.big .ic svg{width:44px;height:44px}
+.tile.big b{font-size:30px}
+.tile.big span{font-size:18px}
+
+/* משאבים */
+.res{display:flex;flex-direction:column;gap:10px}
+.res a,.res button{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);font:inherit;font-size:19px;font-weight:700;text-align:right;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.2s}
+.res a:hover,.res button:hover{border-color:var(--sky);background:rgba(124,200,255,.08)}
+.res i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:rgba(124,200,255,.14)}
+.res i svg{width:22px;height:22px;color:var(--sky)}
+.res .off{opacity:.45;pointer-events:none}
+.qs3{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.qs3 div{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800}
+.qs3 b{width:34px;height:34px;border-radius:10px;background:rgba(242,181,58,.16);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px}
+
+.sig{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:14px;color:#6E7891}
+.sig a{color:inherit}
+
+/* חלונות */
+#ov{position:absolute;inset:0;background:rgba(4,10,24,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:20}
+#ov.on{display:flex}
+.win{--c:var(--gold);width:1240px;height:auto;min-height:540px;max-height:800px;background:#0F2142;border:1px solid rgba(255,255,255,.12);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px -30px var(--c);display:flex;flex-direction:column;overflow:hidden}
+.win.tall{height:800px}
+.win .hd{display:flex;align-items:center;gap:16px;padding:22px 30px;border-bottom:1px solid var(--line)}
+.win .hd .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.win .hd .ic svg{width:30px;height:30px;color:var(--c)}
+.win .hd h3{margin:0;font-size:32px;font-weight:900}
+.win .hd .x{margin-right:auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:26px;cursor:pointer}
+.win .hd .x:hover{background:rgba(255,255,255,.1)}
+.win .bd{flex:1;padding:26px 30px;overflow:auto;min-height:0}
+.win iframe{width:100%;height:100%;border:0;border-radius:18px;display:block}
+.win .bd.fr{padding:16px}
+
+/* רכיבים בחלון */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--c);color:#111;font-weight:800;font-size:20px;border-radius:999px;padding:11px 26px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px -8px var(--c)}
+.go.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.go svg{width:20px;height:20px}
+.prompt{position:relative;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px 26px 22px 150px;font-size:22px;line-height:1.6;white-space:pre-wrap;color:#EEF1F6;margin:0}
+.copy{position:absolute;top:14px;left:14px;background:#8FD3FF;color:#06223F;border:0;border-radius:14px;padding:10px 20px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px}
+.copy svg{width:20px;height:20px}
+.copy.ok{background:var(--green)}
+.lead{margin:0 0 18px;font-size:24px;line-height:1.5;color:#D5DAE3}
+.cards{display:grid;gap:18px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{--k:var(--sky);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.card .n{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--k) 18%,transparent)}
+.card .n svg{width:28px;height:28px;color:var(--k)}
+.card h4{margin:0;font-size:25px;font-weight:800}
+.card p{margin:0;font-size:19px;line-height:1.5;color:var(--muted)}
+.card a{color:var(--k);font-weight:700;font-size:18px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.links a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:.2s}
+.links a:hover{border-color:var(--sky);background:rgba(124,200,255,.08)}
+.links a b{font-size:21px}
+.links a span{font-size:17px;color:var(--muted);line-height:1.4}
+.ex{border-right:5px solid var(--c);background:rgba(255,255,255,.04);border-radius:14px 0 0 14px;padding:16px 22px;font-size:21px;line-height:1.5;margin:18px 0}
+.ex small{display:block;font-size:15px;font-weight:800;letter-spacing:2px;color:var(--c);margin-bottom:2px}
+
+/* המשחק */
+.game{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding-top:6px}
+.game .cnt{font-size:18px;font-weight:800;color:var(--muted);letter-spacing:1px}
+.game .claim{font-size:36px;font-weight:800;line-height:1.35;max-width:1000px}
+.game .src{display:inline-flex;align-items:center;gap:10px;font-size:20px;color:#C9CDD4;background:rgba(255,255,255,.06);border-radius:999px;padding:8px 22px}
+.game .src svg{width:20px;height:20px;color:var(--sky)}
+.game .vote{display:flex;gap:18px;margin-top:6px}
+.game .vote button{font:inherit;font-size:26px;font-weight:900;border-radius:20px;padding:16px 46px;cursor:pointer;border:2px solid}
+.game .t{background:rgba(61,220,132,.12);border-color:var(--green)!important;color:var(--green)}
+.game .f{background:rgba(255,90,95,.12);border-color:var(--red)!important;color:var(--red)}
+.game .ans{display:none;max-width:980px;border-radius:22px;padding:20px 26px;font-size:22px;line-height:1.55;text-align:right}
+.game .ans.on{display:block}
+.game .ans b{display:block;font-size:28px;margin-bottom:4px}
+.game .ans.T{background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.4)}.game .ans.T b{color:var(--green)}
+.game .ans.F{background:rgba(255,90,95,.1);border:1px solid rgba(255,90,95,.4)}.game .ans.F b{color:var(--red)}
+.game .ans em{font-style:normal;display:inline-block;margin-top:8px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px 14px;font-size:17px;font-weight:700;color:#C9CDD4}
+.game .nav{display:flex;gap:12px}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <header>
+    <div class="face"><img src="assets/det-1.jpg" alt=""></div>
+    <div><h1>מפגש 1 · מלכודות ומקורות</h1><p>כלי AI מבוססי מידע תקף ומהימן · 21.12 · פרונטלי</p></div>
+    <a class="home" href="index.html">→ למרחב</a>
+  </header>
+
+  <div class="cols">
+    <!-- חלק 1 -->
+    <section class="col p1">
+      <h2><span class="tagn">חלק 1</span>חקירה</h2>
+      <div class="tiles">
+        <button class="tile big" style="--c:#FF5A5F" onclick="openWin('game')"><div class="ic" data-i="mask"></div><div><b>אמת או המצאה?</b><span>5 טענות עם "מקורות". מה אמיתי?</span></div></button>
+        <button class="tile" style="--c:#F2B53A" onclick="openWin('deck')"><div class="ic" data-i="alert"></div><div><b>מלכודות של AI</b><span>9 מלכודות ואיך מתמודדים</span></div></button>
+        <button class="tile" style="--c:#7CC8FF" onclick="openWin('self')"><div class="ic" data-i="eye"></div><div><b>בדיקה עצמית</b><span>3 בדיקות בלי AI</span></div></button>
+        <button class="tile" style="--c:#2DD4BF" onclick="openWin('perp')"><div class="ic" data-i="globe"></div><div><b>Perplexity</b><span>תשובה עם מספר מקור</span></div></button>
+        <button class="tile" style="--c:#A78BFA" onclick="openWin('cons')"><div class="ic" data-i="cap"></div><div><b>Consensus</b><span>מה אומרים המחקרים</span></div></button>
+      </div>
+    </section>
+
+    <!-- משאבים -->
+    <section class="col">
+      <h2><small>משאבים</small></h2>
+      <div class="res" id="res"></div>
+      <div class="qs3"><div><b>1</b>מאיפה זה בא?</div><div><b>2</b>אפשר לבדוק?</div><div><b>3</b>מי אחראי?</div></div>
+    </section>
+
+    <!-- חלק 2 -->
+    <section class="col p2">
+      <h2><span class="tagn">חלק 2</span>בנייה</h2>
+      <div class="tiles">
+        <button class="tile" style="--c:#3DDC84" onclick="openWin('prompt')"><div class="ic" data-i="check"></div><div><b>פרומפט מתקף</b><span>להעתיק ולהדביק</span></div></button>
+        <button class="tile" style="--c:#FB923C" onclick="openWin('nblm')"><div class="ic" data-i="book"></div><div><b>NotebookLM</b><span>רק מהמקורות שלי</span></div></button>
+        <button class="tile wide" style="--c:#F2B53A" onclick="openWin('board')"><div class="ic" data-i="rocket"></div><div><b>לוח התוצרים</b><span>העלאה ושיתוף</span></div></button>
+      </div>
+    </section>
+  </div>
+  <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות בינה מלאכותית</a></div>
+
+  <div id="ov" onclick="if(event.target===this)closeWin()"><div class="win" id="win"><div class="hd"><div class="ic" id="wic"></div><h3 id="wt"></h3><button class="x" onclick="closeWin()" aria-label="סגירה">×</button></div><div class="bd" id="wb"></div></div></div>
+</div></div>
+
+<script>
+/* ===== הגדרות ===== */
+const COURSE='כלי AI מבוססי מידע תקף ומהימן';
+const SESSION=1;
+/* משאבים. קישור ריק = השורה מוצגת אפורה עד שיהיה קישור */
+const RES=[
+ {name:'מצגת המלכודות',icon:'slides',win:'deck'},
+ {name:'אתרים לבדיקת מידע',icon:'list',win:'sites'},
+ {name:'תיקיית תרגול',icon:'folder',url:''},
+ {name:'משוב',icon:'heart',url:''}
+];
+
+/* ===== אייקונים ===== */
+const I={
+ mask:'<path d="M3 9c0-3 4-5 9-5s9 2 9 5c0 6-4 11-9 11S3 15 3 9z"/><path d="M8 10h2M14 10h2"/><path d="M9 15c2 1.3 4 1.3 6 0"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ eye:'<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/><path d="M8.5 11l2 2 3.5-4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+ check:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ bot:'<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 14h.01M15 14h.01"/><circle cx="12" cy="3.5" r="1"/>',
+ book:'<path d="M4 5c3-1.5 6-1.5 8 0v15c-2-1.5-5-1.5-8 0z"/><path d="M20 5c-3-1.5-6-1.5-8 0v15c2-1.5 5-1.5 8 0z"/>',
+ rocket:'<path d="M12 3c4 2 6 6 5 11l-3 3h-4l-3-3c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="2"/><path d="M8 17l-3 4M16 17l3 4"/>',
+ slides:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ click:'<path d="M9 3v3M3 9h3M5 5l2 2"/><path d="M10 10l10 4-4 2-2 4z"/>',
+ tabs:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 5v4"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
+const ext=(u,t,ghost)=>`<a class="go${ghost?' ghost':''}" href="${u}" target="_blank" rel="noopener">${svg('link')}${t}</a>`;
+const prompt=t=>`<div class="prompt"><button class="copy" onclick="copyP(this)">${svg('copy')}העתקה</button><span>${t}</span></div>`;
+function copyP(b){navigator.clipboard.writeText(b.nextElementSibling.innerText).then(()=>{b.classList.add('ok');b.lastChild.textContent='הועתק!';setTimeout(()=>{b.classList.remove('ok');b.lastChild.textContent='העתקה'},1800)})}
+
+
+/* ===== החלונות ===== */
+const WIN={
+ game:{t:'אמת או המצאה?',i:'mask',c:'#FF5A5F',tall:1,frame:'game-1.html'},
+ deck:{t:'מלכודות של AI',i:'alert',c:'#F2B53A',tall:1,frame:'deck-1.html'},
+ self:{t:'בדיקה עצמית',i:'eye',c:'#7CC8FF',html:()=>`<p class="lead">3 בדיקות שלוקחות דקה, בלי שום AI.</p>
+  <div class="cards c3">
+   <div class="card"><div class="n">${svg('click')}</div><h4>המקור עצמו</h4><p>האם הוא נפתח? האם הוא באמת אומר את מה שה-AI טען? מחפשת בתוכו עם Ctrl+F.</p></div>
+   <div class="card"><div class="n">${svg('tabs')}</div><h4>לשונית נוספת</h4><p>מי כתב? מי מממן? מה אומרים עליו מקורות אחרים?</p></div>
+   <div class="card"><div class="n">${svg('image')}</div><h4>בדיקת תמונה</h4><p>חיפוש הפוך: מאיפה התמונה הגיעה ומתי פורסמה לראשונה.</p></div>
+  </div><div class="btns" style="margin-top:22px">${ext('https://scholar.google.com','Google Scholar')}${ext('https://lens.google.com','Google Lens',1)}${ext('https://tineye.com','TinEye',1)}${ext('https://toolbox.google.com/factcheck/explorer','Fact Check Explorer',1)}</div>`},
+ perp:{t:'Perplexity',i:'globe',c:'#2DD4BF',html:()=>`<p class="lead">מנוע חיפוש שעונה במשפטים. ליד כל משפט יש מספר שמוביל למקור.</p>
+  ${prompt('מה ידוע מהמחקר על ההשפעה של שיעורי בית על הישגים בבית הספר היסודי?')}
+  <div class="ex"><small>התרגיל</small>לבחור את מקור מספר 3, לפתוח אותו ולבדוק: האם הוא באמת אומר את מה שכתוב בתשובה?</div>
+  <div class="btns">${ext('https://www.perplexity.ai','לפתיחת Perplexity')}</div>`},
+ cons:{t:'Consensus',i:'cap',c:'#A78BFA',html:()=>`<p class="lead">שאלה אחת, ותשובה רק ממחקרים אקדמיים. רואים כמה מחקרים אומרים "כן" וכמה "לא".</p>
+  ${prompt('Does homework improve academic achievement in elementary school?')}
+  <div class="ex"><small>שימו לב</small>רוב המחקרים באנגלית. אפשר לשאול בעברית, אבל באנגלית מקבלים יותר תוצאות.</div>
+  <div class="btns">${ext('https://consensus.app','לפתיחת Consensus')}</div>`},
+ prompt:{t:'פרומפט מתקף',i:'check',c:'#3DDC84',html:()=>`<p class="lead">להדביק את זה לפני השאלה, בכל צ׳אט.</p>${prompt(`לפני שאת עונה, עבדי לפי הכללים:
+1. ליד כל עובדה כתבי מאיפה היא (שם המקור + קישור).
+2. אם אין לך מקור, כתבי "לא בטוח" ואל תמציאי.
+3. סמני כל טענה: ✅ מבוסס | ⚠️ שנוי במחלוקת | ❓ לא ידוע.
+4. הביאי גם טיעונים נגד, ואם אני טועה, אמרי לי.
+5. בסוף, כתבי 2 דרכים לבדוק את התשובה בלי AI.`)}`},
+ nblm:{t:'NotebookLM',i:'book',c:'#FB923C',html:()=>`<p class="lead">ה-AI עונה רק מתוך המקורות שנותנים לו. אם המידע לא שם, הוא אומר שאין לו אותו.</p>
+  <div class="cards c3">
+   <div class="card" style="--k:#FB923C"><div class="n">${svg('folder')}</div><h4>העלאת מקורות</h4><p>פרק מספר, מצגת, PDF, או קישורים שבדקנו.</p></div>
+   <div class="card" style="--k:#FB923C"><div class="n">${svg('check')}</div><h4>שאלות</h4><p>כל תשובה מגיעה עם מספר שמראה מאיזה קובץ היא.</p></div>
+   <div class="card" style="--k:#FB923C"><div class="n">${svg('rocket')}</div><h4>יצירה לכיתה</h4><p>פודקאסט, סרטון, מפת חשיבה, בוחן או כרטיסיות.</p></div>
+  </div><div class="btns" style="margin-top:22px">${ext('https://notebooklm.google.com','לפתיחת NotebookLM')}</div>`},
+ board:{t:'לוח התוצרים',i:'rocket',c:'#F2B53A',html:()=>`<p class="lead">כאן נשתף את התוצרים שבנינו.</p><div class="ex"><small>בקרוב</small>הלוח יתחבר לפני המפגש.</div>`},
+ sites:{t:'אתרים לבדיקת מידע',i:'list',c:'#7CC8FF',html:()=>`<div class="links">
+  <a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener"><b>Fact Check Explorer</b><span>האם הטענה כבר נבדקה על ידי גופי בדיקה</span></a>
+  <a href="https://www.google.com/search?q=%D7%94%D7%9E%D7%A9%D7%A8%D7%95%D7%A7%D7%99%D7%AA+%D7%92%D7%9C%D7%95%D7%91%D7%A1" target="_blank" rel="noopener"><b>המשרוקית</b><span>בדיקת עובדות בעברית, על נושאים בישראל</span></a>
+  <a href="https://scholar.google.com" target="_blank" rel="noopener"><b>Google Scholar</b><span>האם המחקר שה-AI ציטט באמת קיים</span></a>
+  <a href="https://scite.ai" target="_blank" rel="noopener"><b>Scite</b><span>האם מחקרים אחרים חיזקו או סתרו מחקר</span></a>
+  <a href="https://web.archive.org" target="_blank" rel="noopener"><b>Wayback Machine</b><span>איך דף נראה בעבר, גם אם נמחק</span></a>
+  <a href="https://lens.google.com" target="_blank" rel="noopener"><b>Google Lens / TinEye</b><span>חיפוש הפוך של תמונה</span></a>
+  <a href="https://www.perplexity.ai" target="_blank" rel="noopener"><b>Perplexity</b><span>חיפוש עם מקור ליד כל משפט</span></a>
+  <a href="https://consensus.app" target="_blank" rel="noopener"><b>Consensus</b><span>תשובות ממחקרים אקדמיים</span></a>
+  <a href="https://notebooklm.google.com" target="_blank" rel="noopener"><b>NotebookLM</b><span>AI שעונה רק מהמקורות שלי</span></a>
+ </div>`}
+};
+function openWin(k){const w=WIN[k],el=document.getElementById('win');el.style.setProperty('--c',w.c);el.classList.toggle('tall',!!w.tall);
+ document.getElementById('wic').innerHTML=svg(w.i);document.getElementById('wt').textContent=w.t;
+ const b=document.getElementById('wb');b.classList.toggle('fr',!!w.frame);b.innerHTML=w.frame?`<iframe src="${w.frame}"></iframe>`:w.html();
+ document.getElementById('ov').classList.add('on')}
+function closeWin(){document.getElementById('ov').classList.remove('on');document.getElementById('wb').innerHTML=''}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeWin()});
+
+/* משאבים */
+document.getElementById('res').innerHTML=RES.map(r=>r.win?`<button onclick="openWin('${r.win}')"><i>${svg(r.icon)}</i>${r.name}</button>`
+ :`<a class="${r.url?'':'off'}" href="${r.url||'#'}" target="_blank" rel="noopener"><i>${svg(r.icon)}</i>${r.name}</a>`).join('');
+
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.zoom=s}
+addEventListener('resize',fit);fit();
+</script>
+<script>/* העמוד לא זז: מחזיר כל גלילה למקום */
+(function(){const vp=document.getElementById('vp');const r=()=>{if(vp&&(vp.scrollTop||vp.scrollLeft)){vp.scrollTop=0;vp.scrollLeft=0}if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};addEventListener('scroll',e=>{if(e.target===document||e.target===vp||e.target===document.body||e.target===document.documentElement)r()},true);addEventListener('resize',r);r()})();</script>
+</body>
+</html>

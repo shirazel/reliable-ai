@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדר החקירות · אמת או המצאה</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1B36;--line:rgba(255,255,255,.1);--text:#F2F3F5;--muted:#A3ABBA;--gold:#F2B53A;--green:#3DDC84;--red:#FF5A5F;--sky:#7CC8FF}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#081429;font-family:'Heebo',sans-serif;direction:rtl;color:var(--text)}
+body{min-height:100vh;background:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;overflow-x:hidden}
+/* אלומת פנס שזזה */
+.beam{position:fixed;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,58,.13),rgba(242,181,58,0) 62%);top:-360px;right:-260px;pointer-events:none;animation:beam 14s ease-in-out infinite alternate}
+@keyframes beam{to{transform:translate(-55vw,25vh)}}
+.screen{display:none;min-height:100vh;padding:clamp(18px,3vw,40px);position:relative;z-index:1}
+.screen.on{display:flex;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* פתיחה */
+#intro{align-items:center;justify-content:center;gap:clamp(24px,5vw,80px);flex-wrap:wrap}
+.hero{max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 20px;font-size:clamp(13px,1.3vw,17px);letter-spacing:2px;color:#C9CDD4}
+.pill svg{width:18px;height:18px;color:var(--gold)}
+h1{margin:18px 0 0;font-size:clamp(46px,7vw,104px);font-weight:900;line-height:.98}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:18px 0 0;font-size:clamp(18px,2vw,28px);line-height:1.5;color:#C9CDD4}
+.rules{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.rules span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:9px 16px;font-size:clamp(14px,1.3vw,18px);font-weight:700}
+.rules b{color:var(--gold)}
+.big{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:var(--gold);color:#111;border:0;border-radius:999px;padding:16px 40px;font:inherit;font-size:clamp(20px,2vw,26px);font-weight:900;cursor:pointer;box-shadow:0 10px 34px -8px var(--gold);transition:.2s}
+.big:hover{transform:translateY(-3px)}
+.big svg{width:26px;height:26px}
+.side{display:flex;flex-direction:column;align-items:center;gap:18px}
+.portrait{width:clamp(220px,24vw,360px);aspect-ratio:4/5;border-radius:30px;overflow:hidden;box-shadow:0 0 70px -8px var(--gold),0 0 0 1px rgba(255,255,255,.08)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.qr{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:16px;color:#C9CDD4;max-width:360px}
+.qr img{width:96px;height:96px;border-radius:10px;background:#fff;padding:6px;flex:0 0 auto}
+.qr b{display:block;color:#fff;font-size:18px}
+
+/* ראיה */
+#play{flex-direction:column;gap:clamp(14px,2vh,22px)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top h2{margin:0;font-size:clamp(20px,2vw,28px);font-weight:900}
+.dots{display:flex;gap:8px}
+.dots i{width:clamp(28px,3vw,44px);height:8px;border-radius:99px;background:rgba(255,255,255,.12)}
+.dots i.done{background:var(--gold)}.dots i.cur{background:#fff}
+.score{margin-right:auto;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-size:clamp(16px,1.6vw,22px);font-weight:800}
+.score b{color:var(--gold);font-size:1.2em}
+.board{flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(16px,2vw,30px);align-items:stretch}
+@media(max-width:900px){.board{grid-template-columns:1fr}}
+
+.evidence{position:relative;background:linear-gradient(160deg,#FFF8E6,#F1E2BD);color:#22201B;border-radius:22px;padding:clamp(22px,3vw,44px);box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden;min-height:clamp(300px,52vh,560px);transform:rotate(-.6deg)}
+.evidence::before{content:'';position:absolute;top:0;right:0;left:0;height:12px;background:repeating-linear-gradient(-45deg,var(--gold) 0 16px,#1B2A41 16px 32px)}
+.evidence .tag{position:absolute;top:28px;right:28px;font-size:clamp(14px,1.3vw,18px);font-weight:900;letter-spacing:2px;color:#8A6A2A}
+.evidence .claim{font-size:clamp(24px,2.8vw,42px);font-weight:800;line-height:1.35;margin-top:20px}
+.evidence .src{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:rgba(34,32,27,.08);border-radius:999px;padding:8px 20px;font-size:clamp(15px,1.4vw,20px);font-weight:600;color:#4A4236}
+.evidence .src svg{width:20px;height:20px}
+/* חותמת */
+.stamp{position:absolute;left:50%;top:50%;font-size:clamp(54px,7vw,110px);font-weight:900;letter-spacing:4px;padding:6px 34px;border:clamp(6px,.7vw,10px) solid;border-radius:20px;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp.T{color:#1E8F52;border-color:#1E8F52}.stamp.F{color:#C81E2B;border-color:#C81E2B}
+.stamp.hit{animation:slam .42s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(3)}100%{opacity:.88;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}}
+.evidence.shake{animation:shake .35s .3s}
+@keyframes shake{25%{transform:rotate(-.6deg) translateX(6px)}50%{transform:rotate(-.6deg) translateX(-6px)}75%{transform:rotate(-.6deg) translateX(3px)}}
+
+.panel{display:flex;flex-direction:column;gap:16px}
+.box{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,1.8vw,24px)}
+.box h3{margin:0 0 12px;display:flex;align-items:center;gap:10px;font-size:clamp(18px,1.6vw,22px);font-weight:900}
+.box h3 svg{width:24px;height:24px;color:var(--sky)}
+/* טיימר */
+.timer{display:flex;align-items:center;gap:18px}
+.ring{width:84px;height:84px;position:relative;flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bgc{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:var(--sky);stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--text);border-radius:999px;padding:10px 20px;font:inherit;font-size:clamp(15px,1.3vw,18px);font-weight:800;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{border-color:var(--sky);background:rgba(124,200,255,.1)}
+.btn svg{width:18px;height:18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+/* הצבעה */
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vote button{font:inherit;font-size:clamp(22px,2.2vw,30px);font-weight:900;border-radius:18px;padding:16px 10px;cursor:pointer;border:2px solid;transition:.2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.vote button svg{width:28px;height:28px}
+.vote .t{background:rgba(61,220,132,.1);border-color:rgba(61,220,132,.6);color:var(--green)}
+.vote .f{background:rgba(255,90,95,.1);border-color:rgba(255,90,95,.6);color:var(--red)}
+.vote button.sel{transform:scale(1.04);box-shadow:0 0 30px -6px currentColor}
+.vote .t.sel{background:var(--green);color:#06251A}
+.vote .f.sel{background:var(--red);color:#2A0508}
+.vote.locked button{pointer-events:none}
+.vote.locked button:not(.sel){opacity:.35}
+.reveal{width:100%;justify-content:center;background:#fff;color:#111;border:0;font-size:clamp(18px,1.7vw,22px);padding:14px}
+.reveal:disabled{opacity:.3;cursor:default}
+/* הסבר */
+.verdict{display:none}
+.verdict.on{display:block;animation:fade .4s .35s both}
+.verdict .res{font-size:clamp(22px,2.2vw,30px);font-weight:900;margin-bottom:6px}
+.verdict p{margin:0;font-size:clamp(16px,1.5vw,20px);line-height:1.55;color:#D5DAE3}
+.verdict .trap{display:inline-block;margin-top:10px;background:rgba(242,181,58,.14);color:var(--gold);border-radius:999px;padding:4px 16px;font-size:clamp(14px,1.3vw,17px);font-weight:800}
+.next{align-self:flex-start}
+.panel.done .box:first-child{display:none}
+.refs{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.refs small{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--sky)}
+.refs a{font-size:clamp(14px,1.2vw,16px);color:#B9C3D4;text-decoration:none;border-bottom:1px dashed rgba(124,200,255,.5);align-self:flex-start}
+.refs a:hover{color:#fff}
+
+/* סיום */
+#end{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.medal{width:clamp(150px,16vw,220px);height:clamp(150px,16vw,220px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FFE6A3,var(--gold) 55%,#A9731C);color:#2B1C00;box-shadow:0 0 80px -10px var(--gold);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.medal b{font-size:clamp(56px,6vw,84px);font-weight:900;line-height:1}
+.medal span{font-size:18px;font-weight:800}
+#end h2{margin:22px 0 0;font-size:clamp(34px,4.5vw,64px);font-weight:900}
+#end p{margin:6px 0 0;font-size:clamp(18px,2vw,26px);color:#C9CDD4}
+.endbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.join{margin-top:24px}
+.join input{width:min(100%,440px);font:inherit;font-size:clamp(17px,1.6vw,21px);font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:13px 18px;outline:none}
+.join input:focus{border-color:var(--gold)}
+.join input.err{border-color:var(--red);animation:shake .35s}
+.lbbtn{margin:30px 12px 0 0}
+@media(max-width:900px){.lbbtn{display:none}}
+#lb{gap:clamp(24px,4vw,60px);align-items:stretch}
+.lbmain{flex:1;display:flex;flex-direction:column;gap:22px;min-width:0}
+.lbhead h2{margin:12px 0 0;font-size:clamp(40px,5vw,72px);font-weight:900;line-height:1}
+.lbhead h2 em{font-style:normal;color:var(--gold)}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:56px 1fr auto 80px;align-items:center;gap:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:14px 22px;animation:fade .4s ease}
+.row:first-child{border-color:var(--gold);box-shadow:0 0 34px -10px var(--gold)}
+.rk{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);font-size:22px;font-weight:900}
+.row:first-child .rk{background:var(--gold);color:#111}
+.nm{font-size:clamp(20px,2vw,28px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd{display:flex;gap:6px}.pd i{width:26px;height:8px;border-radius:9px;background:rgba(255,255,255,.12)}.pd i.on{background:var(--sky)}
+.pt{font-size:clamp(30px,3vw,42px);font-weight:900;color:var(--gold);text-align:center}
+.empty{font-size:24px;color:var(--muted);padding:30px 0}
+.lbside{width:clamp(240px,24vw,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.lbside img{width:100%;aspect-ratio:1;background:#fff;border-radius:24px;padding:14px;box-shadow:0 0 60px -12px var(--gold)}
+.lbside b{margin-top:14px;font-size:26px;font-weight:900}.lbside span{font-size:18px;color:#C9CDD4}
+.lbtools{display:flex;gap:10px;margin-top:18px}
+.sig{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:13px;color:#5E6A82;z-index:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="beam"></div>
+
+<!-- פתיחה -->
+<section class="screen on" id="intro">
+  <div class="hero">
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>חדר החקירות · מפגש 1</span>
+    <h1>אמת<br>או <em>המצאה?</em></h1>
+    <p>5 ראיות שה-AI הביא, כל אחת עם "מקור".<br>חלקן אמיתיות. חלקן מזויפות לגמרי.</p>
+    <div class="rules"><span><b>1</b> קוראים את הראיה</span><span><b>2</b> חוקרים דקה</span><span><b>3</b> מצביעים</span><span><b>4</b> חותמת!</span></div>
+    <div class="join" id="join"><input id="pname" maxlength="30" placeholder="שם הצוות, למשל: הבלשים מהשורה האחרונה"></div>
+    <button class="big" onclick="start()">פותחים בחקירה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="btn lbbtn" id="lbbtn" onclick="openBoard()">לוח תוצאות חי</button>
+  </div>
+  <div class="side">
+    <div class="portrait"><img src="assets/det-1.jpg" alt=""></div>
+    <div class="qr" id="qr" hidden><img id="qrimg" alt="קוד QR למשחק"><div><b>משחקים מהטלפון</b>סורקים ומשחקים כל אחד לבד</div></div>
+  </div>
+</section>
+
+<!-- ראיה -->
+<section class="screen" id="play">
+  <div class="top"><h2 id="cnt"></h2><div class="dots" id="dots"></div><div class="score">ניקוד <b id="sc">0</b></div></div>
+  <div class="board">
+    <div class="evidence" id="ev"><span class="tag" id="tag"></span><div class="claim" id="claim"></div><div class="src" id="src"></div><div class="stamp" id="stamp"></div></div>
+    <div class="panel" id="panel">
+      <div class="box">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>דקת חקירה</h3>
+        <div class="timer"><div class="ring"><svg viewBox="0 0 84 84"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fg" id="fg" cx="42" cy="42" r="36"/></svg><span id="sec">60</span></div>
+          <div class="tools"><button class="btn" id="tbtn" onclick="timer()">▶ מתחילים</button><a class="btn" id="t1" target="_blank" rel="noopener">Google Scholar</a><a class="btn" id="t2" target="_blank" rel="noopener">חיפוש בגוגל</a><a class="btn" id="t3" target="_blank" rel="noopener">Perplexity</a></div></div>
+      </div>
+      <div class="box">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>מה ההחלטה?</h3>
+        <div class="vote" id="vote"><button class="t" onclick="pick('T')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>אמת</button><button class="f" onclick="pick('F')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>המצאה</button></div>
+        <button class="btn reveal" id="rev" onclick="reveal()" disabled style="margin-top:12px">חושפים את האמת</button>
+      </div>
+      <div class="box verdict" id="ver"><div class="res" id="res"></div><p id="exp"></p><span class="trap" id="trap"></span><div class="refs" id="refs"></div></div>
+      <button class="big next" id="next" onclick="next()" hidden>לראיה הבאה ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- סיום -->
+<section class="screen" id="end">
+  <div class="medal"><b id="fs">0/5</b><span>ראיות</span></div>
+  <h2 id="rank"></h2><p id="rankp"></p>
+  <div class="endbtns"><button class="big" onclick="start()">משחקים שוב</button></div>
+</section>
+<!-- לוח תוצאות חי (למקרן) -->
+<section class="screen" id="lb">
+  <div class="lbmain">
+    <div class="lbhead"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>אמת או המצאה · <b id="lbn">0</b> צוותים</span><h2>לוח <em>החוקרים</em></h2></div>
+    <div class="rows" id="rows"></div>
+  </div>
+  <div class="lbside">
+    <img id="lbqr" alt="קוד QR למשחק">
+    <b>סורקים ומשחקים</b><span>כל צוות בטלפון שלו</span>
+    <div class="lbtools"><button class="btn" onclick="backIntro()">→ חזרה</button><button class="btn" onclick="resetBoard()">איפוס הלוח</button></div>
+  </div>
+</section>
+<div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI</div>
+
+<script>
+/* הראיות. a: T = אמת, F = המצאה. q = מה מחפשים בכלי החקירה */
+const CASES=[
+ {c:'לפי מחקר של אוניברסיטת סטנפורד מ-2019, שיעורי בית של יותר מ-30 דקות ביום פוגעים בהישגים של תלמידי יסודי.',s:'Journal of Educational Psychology, 2019',a:'F',
+  q:'Stanford 2019 homework 30 minutes elementary achievement',
+  e:'אין מחקר כזה. בנינו את הטענה בכוונה, כמו ש-AI בונה מקור מזויף: שם מוכר, שנה וכתב עת.',m:'מלכודת: מקור שלא קיים',r:[['Walters & Wilder, 2023: ב-GPT-3.5 כ-55% מההפניות היו מומצאות','https://www.nature.com/articles/s41598-023-41032-5']]},
+ {c:'"אפקט פיגמליון": ציפיות של מורים מתלמידים משפיעות על ההישגים שלהם.',s:'רוזנטל וג׳ייקובסון, Pygmalion in the Classroom, 1968',a:'T',
+  q:'Rosenthal Jacobson Pygmalion in the Classroom 1968',
+  e:'אמת, עם הסתייגות. המחקר קיים ומוכר. מחקרים מאוחרים מצאו שההשפעה אמיתית, אבל קטנה וזמנית יותר ממה שנטען.',m:'מקור אמיתי, ושווה לבדוק גם מה נמצא אחריו',r:[['Rosenthal & Jacobson, 1968','https://link.springer.com/doi/10.1007/BF02322211'],['Jussim & Harber, 2005: סקירה של 35 שנות מחקר','https://www.researchwithrutgers.org/en/publications/teacher-expectations-and-self-fulfilling-prophecies-knowns-and-un/']]},
+ {c:'אלברט איינשטיין אמר: "כולם גאונים. אבל אם תשפוט דג לפי היכולת שלו לטפס על עץ, הוא יחיה כל חייו בתחושה שהוא טיפש."',s:'איינשטיין, ציטוט מפורסם',a:'F',
+  q:'"Everybody is a genius" Einstein quote fish climb tree',
+  e:'אין שום עדות שאיינשטיין אמר את זה, והציטוט לא מופיע באוסף הציטוטים שלו.',m:'מלכודת: ציטוט מסולף',r:[['Quote Investigator, 2013','https://quoteinvestigator.com/2013/04/06/fish-climb/']]},
+ {c:'התצלום הראשון שנשמר עד היום צולם בצרפת בשנות ה-20 של המאה ה-19, וזמן החשיפה שלו נמשך שעות.',s:'ניספור ניֶפְּס, "נוף מחלון בלה גרא"',a:'T',
+  q:'Niépce View from the Window at Le Gras first photograph exposure',
+  e:'אמת. התצלום צולם בסביבות 1826–1827. זמן החשיפה נמשך לפחות 8 שעות, ויש חוקרים שמעריכים שאפילו כמה ימים.',m:'נתון נכון עם מקור אמיתי',r:[['Harry Ransom Center, אוניברסיטת טקסס','https://www.hrc.utexas.edu/niepce-heliograph/']]},
+ {c:'בני אדם משתמשים רק ב-10% מהמוח שלהם.',s:'Scientific American',a:'F',
+  q:'Scientific American 10 percent of brain myth',
+  e:'זה מיתוס. ב-Scientific American יש כתבה שמסבירה בדיוק למה זה לא נכון. המקור אמיתי, אבל הוא אומר את ההפך.',m:'מלכודת: מקור קיים שלא אומר את זה',r:[['Scientific American, 2008','https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/']]}
+];
+let i=0,score=0,choice=null,tId=null,left=60;
+const $=id=>document.getElementById(id);
+/* ===== לוח תוצאות חי ===== */
+const API=''; /* כתובת הסקריפט (מסתיימת ב-exec). ריק = בלי לוח */
+const ROOM='m1';
+const PID=localStorage.gpid||(localStorage.gpid=Math.random().toString(36).slice(2,10));
+let pname='',bT=null;
+$('pname').value=localStorage.gname||'';
+if(!API)$('join').hidden=true;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qr=u=>'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&data='+encodeURIComponent(u);
+function send(step){if(!API||!pname)return;fetch(`${API}?a=score&room=${ROOM}&id=${PID}&name=${encodeURIComponent(pname)}&score=${score}&step=${step}`,{mode:'no-cors'}).catch(()=>{})}
+function openBoard(){show('lb');$('lbqr').src=qr(location.origin+location.pathname);poll();clearInterval(bT);bT=setInterval(poll,3000)}
+function backIntro(){clearInterval(bT);show('intro')}
+async function poll(){if(!API){$('rows').innerHTML='<div class="empty">הלוח עוד לא מחובר לסקריפט</div>';return}
+ try{const d=await(await fetch(`${API}?a=board&room=${ROOM}`)).json();const L=Object.values(d).sort((a,b)=>b.s-a.s||b.t-a.t||a.u-b.u);
+ $('lbn').textContent=L.length;
+ $('rows').innerHTML=L.length?L.map((p,n)=>`<div class="row"><b class="rk">${n+1}</b><span class="nm">${esc(p.n)}</span><span class="pd">${CASES.map((_,k)=>`<i class="${k<p.t?'on':''}"></i>`).join('')}</span><span class="pt">${p.s}</span></div>`).join(''):'<div class="empty">מחכים לצוות הראשון…</div>'}catch(e){}}
+async function resetBoard(){if(!API||!confirm('לאפס את הלוח ולהתחיל מחדש?'))return;await fetch(`${API}?a=reset&room=${ROOM}`,{mode:'no-cors'}).catch(()=>{});poll()}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function start(){if(API){pname=$('pname').value.trim();if(!pname&&innerWidth<=900){$('pname').classList.remove('err');void $('pname').offsetWidth;$('pname').classList.add('err');$('pname').focus();return}if(pname)localStorage.gname=pname}i=0;score=0;load();show('play');send(0)}
+function load(){const k=CASES[i];choice=null;stopTimer();left=60;drawTimer();
+ $('cnt').textContent=`ראיה ${i+1} מתוך ${CASES.length}`;$('tag').textContent=`ראיה מס׳ ${i+1}`;
+ $('dots').innerHTML=CASES.map((_,n)=>`<i class="${n<i?'done':n===i?'cur':''}"></i>`).join('');
+ $('sc').textContent=score;$('claim').textContent=k.c;
+ $('src').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5c3-1.5 6-1.5 8 0v15c-2-1.5-5-1.5-8 0z"/><path d="M20 5c-3-1.5-6-1.5-8 0v15c2-1.5 5-1.5 8 0z"/></svg>${k.s}`;
+ const q=encodeURIComponent(k.q);$('t1').href='https://scholar.google.com/scholar?q='+q;$('t2').href='https://www.google.com/search?q='+q;$('t3').href='https://www.perplexity.ai/search?q='+q;
+ const st=$('stamp');st.className='stamp';st.textContent='';$('ev').classList.remove('shake');
+ $('vote').className='vote';$('panel').classList.remove('done');document.querySelectorAll('.vote button').forEach(b=>b.classList.remove('sel'));
+ $('rev').disabled=true;$('rev').hidden=false;$('ver').classList.remove('on');$('next').hidden=true}
+function pick(v){choice=v;document.querySelector('.vote .t').classList.toggle('sel',v==='T');document.querySelector('.vote .f').classList.toggle('sel',v==='F');$('rev').disabled=false}
+function reveal(){const k=CASES[i],ok=choice===k.a;stopTimer();if(ok)score++;
+ $('vote').classList.add('locked');$('panel').classList.add('done');$('rev').hidden=true;
+ const st=$('stamp');st.textContent=k.a==='T'?'אמת':'מזויף';st.className='stamp '+k.a;void st.offsetWidth;st.classList.add('hit');$('ev').classList.add('shake');thud();
+ $('res').textContent=ok?'בול! עין של בלש 🕵️':'נפלתם בפח 😅';$('res').style.color=ok?'var(--green)':'var(--red)';
+ $('exp').textContent=k.e;$('trap').textContent=k.m;$('refs').innerHTML='<small>מקור</small>'+k.r.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('');$('ver').classList.add('on');$('sc').textContent=score;send(i+1);
+ $('next').textContent=i<CASES.length-1?'לראיה הבאה ←':'לסיכום החקירה ←';$('next').hidden=false}
+function next(){if(i<CASES.length-1){i++;load()}else end()}
+function end(){$('fs').textContent=`${score}/${CASES.length}`;
+ const r=score===CASES.length?['עין חדה במיוחד!','אף מלכודת לא הצליחה לעבוד עליכם']:score>=3?['בדרך הנכונה','רוב המלכודות נתפסו. עכשיו נכיר את כולן']:['המלכודות ניצחו הפעם','בדיוק בשביל זה אנחנו כאן. בואו נכיר אותן'];
+ $('rank').textContent=r[0];$('rankp').textContent=r[1];show('end')}
+/* טיימר */
+function drawTimer(){$('sec').textContent=left;$('fg').style.strokeDashoffset=226*(1-left/60);$('fg').style.stroke=left<=10?'var(--red)':'var(--sky)';$('tbtn').textContent=tId?'⏸ עצירה':'▶ מתחילים'}
+function timer(){if(tId){stopTimer();drawTimer();return}if(left<=0)left=60;tId=setInterval(()=>{left--;drawTimer();if(left<=0){stopTimer();drawTimer();beep()}},1000);drawTimer()}
+function stopTimer(){clearInterval(tId);tId=null}
+/* צלילים קטנים */
+let ac;function ctx(){return ac||(ac=new (window.AudioContext||window.webkitAudioContext)())}
+function thud(){try{const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.setValueAtTime(140,a.currentTime);o.frequency.exponentialRampToValueAtTime(40,a.currentTime+.18);g.gain.setValueAtTime(.35,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.26)}catch(e){}}
+function beep(){try{const a=ctx();[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.18);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}}
+if(new URLSearchParams(location.search).has('board'))openBoard();
+/* QR לטלפון: רק כשהאתר באוויר (לא במחשב המקומי) ורק במסך גדול */
+if(location.protocol==='https:'&&innerWidth>900){$('qrimg').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(location.origin+location.pathname);$('qr').hidden=false}
+</script>
+</body>
+</html>

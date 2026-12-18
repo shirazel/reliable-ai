@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מלכודות של AI · כלי AI מבוססי מידע תקף ומהימן</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1B36;--line:rgba(255,255,255,.08);--text:#F2F3F5;--muted:#9AA0AB;--gold:#F2B53A;--red:#FF5A5F;--green:#3DDC84}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#081429;font-family:'Heebo',sans-serif;direction:rtl;color:var(--text)}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;flex:0 0 auto;position:relative;overflow:hidden;background:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+#stage::before{content:'';position:absolute;width:1000px;height:700px;right:-250px;top:-380px;border-radius:50%;background:radial-gradient(ellipse,rgba(242,181,58,.13),rgba(242,181,58,0) 65%);pointer-events:none}
+.slide{position:absolute;inset:0;padding:0 130px;display:none;align-items:center;gap:70px}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* שקף פתיחה וסיום */
+.cover .txt{flex:1}
+.pill{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 22px;font-size:18px;letter-spacing:3px;color:#C9CDD4}
+.cover h1{margin:22px 0 0;font-size:104px;font-weight:900;line-height:1}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.cover p{margin:22px 0 0;font-size:32px;color:#C9CDD4;line-height:1.4}
+.portrait{width:400px;height:500px;border-radius:34px;overflow:hidden;flex:0 0 auto;box-shadow:0 0 70px -6px var(--gold),0 0 0 1px rgba(255,255,255,.08)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.qs{display:flex;flex-direction:column;gap:18px;margin-top:34px}
+.qs div{display:flex;align-items:center;gap:20px;font-size:40px;font-weight:800}
+.qs b{width:62px;height:62px;border-radius:18px;background:rgba(242,181,58,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:32px;flex:0 0 auto}
+
+/* שקף מלכודת */
+.trap .main{flex:1.15}
+.num{display:inline-flex;align-items:center;gap:10px;background:rgba(255,90,95,.12);color:var(--red);border:1px solid rgba(255,90,95,.35);border-radius:999px;padding:6px 20px;font-size:20px;font-weight:800;letter-spacing:1px}
+.num svg{width:22px;height:22px}
+.trap h2{margin:16px 0 0;font-size:64px;font-weight:900;line-height:1.05}
+.trap .what{margin:18px 0 0;font-size:30px;line-height:1.45;color:#C9CDD4}
+.ex{margin-top:24px;border-right:5px solid var(--red);background:rgba(255,255,255,.04);border-radius:14px 0 0 14px;padding:18px 26px;font-size:25px;line-height:1.5;color:#E4E6EA}
+.ex small{display:block;font-size:17px;font-weight:800;letter-spacing:2px;color:var(--red);margin-bottom:4px}
+.srcs{margin-top:22px;display:flex;flex-direction:column;gap:6px}
+.srcs small{font-size:15px;font-weight:800;letter-spacing:2px;color:#7CC8FF}
+.srcs a{font-size:18px;line-height:1.4;color:#B9C3D4;text-decoration:none;border-bottom:1px dashed rgba(124,200,255,.5);align-self:flex-start}
+.srcs a:hover{color:#fff}
+.fix{flex:1;background:linear-gradient(180deg,rgba(61,220,132,.10),rgba(61,220,132,.03));border:1px solid rgba(61,220,132,.30);border-radius:30px;padding:36px 38px;box-shadow:0 0 60px -20px var(--green)}
+.fix h3{margin:0;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:900;color:var(--green)}
+.fix h3 svg{width:40px;height:40px}
+.fix ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.fix li{position:relative;padding-right:40px;font-size:27px;line-height:1.4;color:#EDEFF2}
+.fix li::before{content:'';position:absolute;right:0;top:9px;width:24px;height:24px;border-radius:7px;background:var(--green);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude}
+.fix li b{color:var(--gold)}
+.fix code{font-family:inherit;background:rgba(255,255,255,.08);border-radius:8px;padding:1px 10px;color:#fff}
+
+/* ניווט */
+.nav{position:absolute;bottom:26px;left:40px;display:flex;align-items:center;gap:12px;z-index:5}
+.nav button{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav button:hover{background:rgba(242,181,58,.2);border-color:var(--gold)}
+.nav span{font-size:18px;color:var(--muted);min-width:64px;text-align:center}
+.home{position:absolute;top:28px;left:40px;color:var(--muted);text-decoration:none;font-size:17px;font-weight:700;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 18px;z-index:5}
+.home:hover{color:#fff}
+.sig{position:absolute;bottom:38px;right:0;left:0;text-align:center;font-size:14px;color:#5E646E;z-index:4;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <a class="home" href="index.html">← למרחב</a>
+  <div id="slides"></div>
+  <div class="nav"><button id="next" aria-label="הבא">‹</button><span id="cnt"></span><button id="prev" aria-label="הקודם">›</button></div>
+  <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI</div>
+</div></div>
+
+<script>
+const MAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>';
+const SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
+/* המלכודות: שם, מה זה, דוגמה, איך מתמודדים */
+const TRAPS=[
+ ['מקור שלא קיים','ה-AI ממציא מחקר, ספר או קישור. הכול נראה אמין: שם חוקר, שנה ושם כתב עת.',
+  '"לפי מחקר של אוניברסיטת סטנפורד מ-2019, שיעורי בית מעל 30 דקות פוגעים בהישגים." אין מחקר כזה.',
+  ['ללחוץ על <b>כל</b> קישור ולוודא שהוא נפתח','לחפש את שם המחקר ב-<b>Google Scholar</b>','לבקש: <code>תן קישור ישיר למקור</code>']],
+ ['מקור קיים שלא אומר את זה','הקישור אמיתי, אבל מה שכתוב בו שונה ממה שה-AI טען.',
+  'ה-AI מצטט כתבה אמיתית על מסכים, אבל הכתבה בכלל לא מדברת על גיל 6.',
+  ['לפתוח את המקור ולחפש בו את הטענה (<b>Ctrl+F</b>)','לבקש: <code>צטט את המשפט המדויק מהמקור</code>','ב-Perplexity: לבדוק את מקור מספר 3']],
+ ['ציטוט מסולף','ציטוט שהוצא מהקשר, נערך, או משויך לאדם הלא נכון.',
+  '"כולם גאונים, אבל אם תשפוט דג לפי יכולתו לטפס על עץ..." — אין הוכחה שאיינשטיין אמר את זה.',
+  ['לחפש את הציטוט <b>בתוך מירכאות</b> בגוגל','לחפש את המקור הראשון: ספר, נאום או ראיון','לחשוד בציטוט "מושלם מדי"']],
+ ['נתון שגוי או ישן','מספרים, אחוזים ותאריכים לא מדויקים, או מידע שהיה נכון פעם וכבר השתנה.',
+  '"בישראל לומדים 25 תלמידים בכיתה בממוצע." מאיזו שנה? לפי איזה גוף?',
+  ['לשאול: <code>מאיזו שנה הנתון ומי פרסם אותו?</code>','לבדוק באתר הרשמי: <b>הלמ"ס</b>, משרד החינוך','לבקש את הנתון העדכני ביותר']],
+ ['מקור לא אמין','בלוג, פורום או אתר מסחרי שמוצג כאילו הוא מחקר.',
+  '"מחקרים מוכיחים שהאפליקציה משפרת הישגים." המחקרים ממומנים בידי החברה שמוכרת אותה.',
+  ['לשאול: <b>מי כתב? מי מממן? למה?</b>','לבקש: <code>רק מקורות אקדמיים או רשמיים</code>','לפתוח לשונית ולבדוק מה אחרים אומרים על המקור']],
+ ['צד אחד בלבד','התשובה מציגה רק עמדה אחת, כאילו אין מחלוקת.',
+  '"טכנולוגיה בכיתה פוגעת בלמידה." בלי לציין שבהקשרים מסוימים היא דווקא עוזרת.',
+  ['לבקש: <code>מה אומרים המתנגדים?</code>','ב-<b>Consensus</b>: לראות כמה מחקרים אומרים כן וכמה לא','לשאול שתי שאלות הפוכות ולהשוות']],
+ ['ריצוי','ה-AI מסכים עם מה שנרמז בשאלה, רק כדי לרצות אותנו.',
+  'שואלים "למה למידה בקבוצות עדיפה?" והוא מסביר רק למה. שואלים "למה היא פחות טובה?" והוא מסביר רק למה לא.',
+  ['לשאול <b>בניסוח ניטרלי</b>: <code>מה היתרונות והחסרונות?</code>','לבקש במפורש: <code>תביא גם טיעונים נגד</code>','להוסיף: <code>אם אני טועה, תגיד לי</code>']],
+ ['ביטחון מלא בלי מידע','ה-AI עונה באותו טון בטוח גם כשהוא לא יודע.',
+  'שאלה על מורה מקומית או על חוזר חדש של משרד החינוך, ותשובה מפורטת ובטוחה, שכולה המצאה.',
+  ['לבקש: <code>סמן ליד כל טענה כמה אתה בטוח</code>','להגיד לו: <code>אם אינך יודע, כתוב "לא יודע"</code>','להיזהר במיוחד בשמות, מספרים ונושאים מקומיים']],
+ ['תמונה או סרטון שנוצרו ב-AI','תמונה או סרטון מזויפים שמוצגים כאמיתיים.',
+  'מרץ 2023: תמונה של האפיפיור פרנציסקוס במעיל פוך לבן ואופנתי הפכה לוויראלית. מיליונים האמינו. היא נוצרה ב-Midjourney.',
+  ['חיפוש הפוך: <b>Google Lens</b> או <b>TinEye</b>','לבדוק ידיים, טקסט בתמונה, צללים ורקע','לחפש מי פרסם את התמונה לראשונה']]
+];
+const R={"ww": ["Walters & Wilder, Scientific Reports 2023: ב-GPT-3.5 כ-55% מההפניות היו מומצאות", "https://www.nature.com/articles/s41598-023-41032-5"], "mata": ["Mata v. Avianca, 2023: עורכי דין נקנסו על פסקי דין ש-ChatGPT המציא", "https://www.americanbar.org/content/aba-cms-dotorg/en/groups/litigation/resources/litigation-news/2023/use-chatgpt-research-bogus-cases-sanctions"], "ebu": ["EBU ו-BBC, 2025: ל-31% מהתשובות של עוזרי AI היו בעיות חמורות במקורות", "https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants"], "ebu2": ["EBU ו-BBC, 2025: כ-20% מהתשובות כללו טעויות מהותיות, כולל מידע מיושן", "https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants"], "qi": ["Quote Investigator, 2013: אין עדות שאיינשטיין אמר את זה", "https://quoteinvestigator.com/2013/04/06/fish-climb/"], "unesco": ["UNESCO, דוח GEM 2023: חלק מהמחקרים על טכנולוגיה בחינוך ממומנים בידי חברות טכנולוגיה", "https://gem-report-2023.unesco.org/"], "unesco2": ["UNESCO, דוח GEM 2023: טכנולוגיה עוזרת ללמידה בהקשרים מסוימים, ומזיקה בשימוש מופרז", "https://gem-report-2023.unesco.org/"], "syc": ["Sharma ואחרים (Anthropic), 2023: 5 עוזרי AI נטו להסכים עם המשתמש", "https://arxiv.org/abs/2310.13548"], "oai": ["OpenAI, אפריל 2025: עדכון ל-ChatGPT בוטל כי היה \"מרצה\" מדי", "https://openai.com/index/sycophancy-in-gpt-4o/"], "hal": ["OpenAI, ספטמבר 2025: המודלים מתוגמלים על ניחוש במקום על \"לא יודע\"", "https://openai.com/index/why-language-models-hallucinate/"], "pope": ["Full Fact, 2023: התמונות של האפיפיור במעיל נוצרו ב-Midjourney", "https://fullfact.org/news/puffer-coat-pope-ai-generated/"]};
+const SRC=[["ww", "mata"], ["ebu"], ["qi"], ["ebu2"], ["unesco"], ["unesco2"], ["syc", "oai"], ["hal"], ["pope"]];
+const srcHTML=i=>`<div class="srcs"><small>מקור</small>${SRC[i].map(k=>`<a href="${R[k][1]}" target="_blank" rel="noopener">${R[k][0]}</a>`).join('')}</div>`;
+const S=[];
+S.push(`<div class="slide cover"><div class="txt"><span class="pill">${MAG.replace('currentColor','#F2B53A')} כלי AI מבוססי מידע תקף ומהימן · מפגש 1</span><h1>מלכודות<br>של <em>AI</em></h1><p>${TRAPS.length} דרכים שבהן ה-AI מטעה אותנו,<br>ואיך מתמודדים עם כל אחת</p></div><div class="portrait"><img src="assets/det-1.jpg" alt=""></div></div>`);
+TRAPS.forEach((t,i)=>S.push(`<div class="slide trap"><div class="main"><span class="num">${MAG} מלכודת ${i+1} מתוך ${TRAPS.length}</span><h2>${t[0]}</h2><p class="what">${t[1]}</p><div class="ex"><small>דוגמה</small>${t[2]}</div>${srcHTML(i)}</div><div class="fix"><h3>${SHIELD}איך מתמודדים</h3><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`));
+S.push(`<div class="slide cover"><div class="txt"><span class="pill">${MAG.replace('currentColor','#F2B53A')} לפני שמאמינים</span><h1>3 שאלות<br><em>בלשיות</em></h1><div class="qs"><div><b>1</b>מאיפה זה בא?</div><div><b>2</b>אפשר לבדוק?</div><div><b>3</b>מי אחראי?</div></div></div><div class="portrait"><img src="assets/det-1.jpg" alt=""></div></div>`);
+document.getElementById('slides').innerHTML=S.join('');
+const els=[...document.querySelectorAll('.slide')];let cur=0;
+function go(n){cur=Math.max(0,Math.min(els.length-1,n));els.forEach((e,i)=>e.classList.toggle('on',i===cur));document.getElementById('cnt').textContent=`${cur+1} / ${els.length}`;history.replaceState(null,'','#'+(cur+1))}
+document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowRight','PageUp'].includes(e.key))go(cur-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+if(top!==self)document.querySelector('.home').remove();/* בתוך חלון בעמוד השיעור */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.zoom=s}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

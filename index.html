@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כלי AI מבוססי מידע תקף ומהימן</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1B36;--card:#14171E;--line:rgba(255,255,255,.08);--text:#F2F3F5;--muted:#9AA0AB}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#081429;font-family:'Heebo',sans-serif;direction:rtl;color:var(--text)}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1600px;height:900px;flex:0 0 auto;position:relative;overflow:hidden;background:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
+/* אלומת פנס */
+#stage::before{content:'';position:absolute;width:1100px;height:700px;left:50%;top:-430px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse,rgba(242,181,58,.16),rgba(242,181,58,0) 65%);pointer-events:none}
+.logo{position:absolute;top:30px;left:44px;height:54px;opacity:.95}
+.zoom{position:absolute;top:34px;right:44px;z-index:3;display:inline-flex;align-items:center;gap:10px;background:#2D8CFF;color:#fff;text-decoration:none;font-weight:800;font-size:19px;border-radius:999px;padding:10px 24px;box-shadow:0 8px 26px -6px #2D8CFF;transition:.2s}
+.zoom:hover{transform:translateY(-2px)}
+.zoom svg{width:24px;height:24px}
+
+header{text-align:center;padding-top:34px;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 22px;font-size:17px;letter-spacing:3px;color:#C9CDD4}
+.pill svg{width:18px;height:18px}
+h1{margin:16px 0 0;font-size:62px;font-weight:900;line-height:1;letter-spacing:-1px}
+h1 em{font-style:normal;color:#F2B53A}
+.sub{margin:14px 0 0;font-size:25px;color:#C9CDD4}
+.meta{margin:8px 0 0;font-size:17px;color:var(--muted)}
+
+.grid{position:absolute;top:262px;right:150px;left:150px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;z-index:1}
+.card{--c:#F2B53A;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:30px;padding:22px 26px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--text);transition:.25s}
+.card .pic{width:184px;height:224px;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 0 46px -4px var(--c),0 0 0 1px rgba(255,255,255,.06)}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.card .tag{position:absolute;top:12px;right:12px;background:var(--c);color:#111;font-weight:800;font-size:15px;letter-spacing:1px;border-radius:8px;padding:3px 12px}
+.card h2{margin:16px 0 0;font-size:32px;font-weight:800;line-height:1.1}
+.card .role{margin:8px 0 0;font-size:20px;font-weight:700;color:var(--c)}
+.card .desc{margin:10px 0 0;font-size:18px;line-height:1.45;color:var(--muted);min-height:50px}
+.card .status{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 18px;font-size:16px;font-weight:700;color:#C9CDD4}
+.card .status i{width:10px;height:10px;border-radius:50%;background:#6B7280}
+.card .go{margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:var(--c);color:#111;font-weight:800;font-size:20px;border-radius:999px;padding:11px 30px;box-shadow:0 8px 24px -6px var(--c)}
+.card .go svg{width:22px;height:22px}
+a.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18)}
+a.card .status i{background:#3DDC84;box-shadow:0 0 10px #3DDC84}
+.card.soon .pic{filter:saturate(.75) brightness(.8)}
+/* סמל על התמונה (למשל סייבר) */
+.pw{position:relative}
+.badge{position:absolute;bottom:-14px;left:-18px;width:66px;height:66px;border-radius:20px;background:#0B1B36;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 0 26px -2px var(--c);z-index:2}
+.badge svg{width:38px;height:38px;color:var(--c)}
+.card.soon .status i{background:#E5484D}
+
+.sig{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:14px;color:#6B717C;z-index:2}
+.sig a{color:inherit}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <img class="logo" src="assets/lomdot-logo-no-tagline.png" alt="לומדות">
+  <a class="zoom" href="https://us06web.zoom.us/j/81026889349" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg>כניסה לזום</a>
+  <header>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#F2B53A" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>תיק חקירה · השתלמות למורים · תשפ"ז</span>
+    <h1>כלי <em>AI</em> מבוססי מידע תקף ומהימן</h1>
+    <p class="sub">מה עושים כשה-AI ממציא?</p>
+    <p class="meta">בהנחיית שירה רוט זליקוביץ · ימי שני 17:00–19:30</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות בינה מלאכותית</a></div>
+</div></div>
+
+<script>
+/* page = עמוד המפגש. מפגש בלי page מוצג "חסוי".
+   openAt = מתי העמוד נפתח (שעון ישראל). עד אז התיק מוצג "חסוי" */
+const SESSIONS=[
+ {date:'21.12',type:'פרונטלי',color:'#F2B53A',img:'assets/det-1.jpg',title:'מלכודות ומקורות',desc:'אמת או המצאה, מלכודות של AI, וכלים שמראים מקורות',page:'lesson-1.html'} /* לנעילה עד יום המפגש: openAt:'2026-12-21T16:00:00+02:00' */,
+ {date:'11.1',type:'סינכרוני',color:'#3DDC84',img:'assets/det-2b.jpg',title:'פייק ביצירה',desc:'לאן הולך עתיד התיעוד?',badge:'cyber'},
+ {date:'1.2',type:'א-סינכרוני',color:'#5B8CFF',img:'assets/det-3d.jpg',title:'בניית סוכן מתקף',desc:'סוכן אישי שבודק ומתקף את מקורות המידע שלכם'}
+];
+/* סמל סייבר: מגן עם מנעול ומעגל חשמלי */
+const BADGE={cyber:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5.2-3.5 8.6-8 10-4.5-1.4-8-4.8-8-10v-6z"/><rect x="8.5" y="10.5" width="7" height="5.5" rx="1.2"/><path d="M10 10.5V9a2 2 0 0 1 4 0v1.5"/><path d="M12 13v1.2"/><path d="M4 9H2M20 9h2M4 14H2.5M20 14h1.5"/></svg>'};
+const isOpen=s=>s.page&&(!s.openAt||Date.now()>=Date.parse(s.openAt)||location.search.includes('preview'));
+function drawCards(){document.getElementById('grid').innerHTML=SESSIONS.map((s,i)=>{
+  const open=isOpen(s);
+  const inner=`<div class="pw"><div class="pic"><img src="${s.img}" alt=""><span class="tag">תיק ${i+1}</span></div>${s.badge?`<span class="badge" title="אבטחת מידע">${BADGE[s.badge]}</span>`:''}</div><h2>${s.title}</h2><p class="role">${s.date} · ${s.type}</p><p class="desc">${s.desc}</p>${open?'<span class="status"><i></i>נפתח</span>':'<span class="status"><i></i>חסוי · עוד לא נפתח</span>'}`;
+  return open
+   ?`<a class="card" style="--c:${s.color}" href="${s.page}">${inner}</a>`
+   :`<div class="card soon" style="--c:${s.color}">${inner}</div>`;
+}).join('')}
+drawCards();
+/* אם העמוד פתוח כשמגיעה שעת הפתיחה, התיק נפתח לבד */
+SESSIONS.forEach(s=>{const w=s.openAt?Date.parse(s.openAt)-Date.now():0;if(w>0&&w<864e5)setTimeout(drawCards,w+500)});
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.zoom=s}
+addEventListener('resize',fit);fit();
+</script>
+<script>/* העמוד לא זז: מחזיר כל גלילה למקום */
+(function(){const vp=document.getElementById('vp');const r=()=>{if(vp&&(vp.scrollTop||vp.scrollLeft)){vp.scrollTop=0;vp.scrollLeft=0}if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};addEventListener('scroll',e=>{if(e.target===document||e.target===vp||e.target===document.body||e.target===document.documentElement)r()},true);addEventListener('resize',r);r()})();</script>
+</body>
+</html>
