@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח התוצרים · כלי AI מבוססי מידע תקף ומהימן</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+.pad{position:relative;height:100%;display:flex;flex-direction:column;background:linear-gradient(135deg,#CFE8FA,#EEF9FC)}
+.padhd{display:flex;align-items:center;gap:12px;padding:14px 28px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.padttl{font-size:32px;color:var(--deep)}
+.padscore{display:none;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:10px 28px;max-height:110px;overflow-y:auto;overflow-x:hidden;background:rgba(255,255,255,.55);flex:0 0 auto}
+.padscore:not(:empty){display:flex}
+.psctl{font-size:22px;color:var(--deep);flex:0 0 auto;margin-inline-end:4px}
+.psc{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D9E4EA;border-radius:999px;padding:4px 6px 4px 16px;font-size:21px;font-weight:700;color:var(--deep);padding-inline-start:16px;padding-inline-end:6px}
+.psc em{font-style:normal;background:#FFC83D;color:#5A4300;font-weight:800;border-radius:999px;padding:2px 12px;min-width:44px;text-align:center}
+.pwinbtn{flex:0 0 auto;font:700 20px 'Heebo',sans-serif;border:0;border-radius:999px;background:var(--deep);color:#fff;padding:7px 22px;cursor:pointer}
+.pwin{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:620px;padding:10px 20px;animation:pwinIn .5s ease}
+@keyframes pwinIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.pwint{font-size:46px;color:var(--deep)}
+.pwinr{width:100%;display:flex;align-items:center;gap:18px;background:#fff;border:3px solid #D9E4EA;border-radius:22px;padding:14px 22px}
+.pwinp{flex:0 0 auto;font-size:22px;font-weight:800;border-radius:999px;padding:4px 18px;background:#D9E4EA;color:var(--deep)}
+.pwinn{flex:1;font-size:30px;color:var(--deep);text-align:right}
+.pwinr em{font-style:normal;font-size:24px;font-weight:800;color:#5A4300;background:#FFC83D;border-radius:999px;padding:4px 16px}
+.pwin1{border-color:#FFC83D;box-shadow:0 6px 18px rgba(255,200,61,.55)}
+.pwin1 .pwinp{background:#FFC83D;color:#5A4300}
+.pwin1 .pwinn{font-size:40px}
+.pwinc{font-size:24px;font-weight:700;color:var(--muted)}
+.pwinx{font:700 20px 'Heebo',sans-serif;border:2px solid #D9E4EA;border-radius:999px;background:#fff;color:var(--deep);padding:6px 26px;cursor:pointer}
+.psumbtn{flex:0 0 auto;font:700 20px 'Heebo',sans-serif;border:2px solid var(--deep);border-radius:999px;background:#fff;color:var(--deep);padding:5px 20px;cursor:pointer}
+.psum{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:620px;padding:10px 20px}
+.psumw{width:100%;max-height:520px;overflow-y:auto;border:2px solid #D9E4EA;border-radius:16px}
+.psum table{width:100%;border-collapse:collapse;font-size:24px;color:var(--deep)}
+.psum th,.psum td{padding:9px 18px;text-align:right;border-bottom:1px solid #E3ECF1}
+.psum th{position:sticky;top:0;background:var(--deep);color:#fff;font-weight:700}
+.psum td:nth-child(1),.psum td:nth-child(3),.psum td:nth-child(4),.psum th:nth-child(1),.psum th:nth-child(3),.psum th:nth-child(4){text-align:center;width:120px}
+.psum tfoot td{font-weight:800;background:#FFF4D1;border-bottom:0;position:sticky;bottom:0}
+.padscore{gap:6px 8px;padding:5px 28px;max-height:40px;overflow:hidden}
+.padscore .psctl{font-size:17px}
+.padscore .psc{font-size:15px;gap:6px;border-width:1px;padding:1px 3px;padding-inline-start:10px}
+.padscore .psc em{padding:0 8px;min-width:30px}
+.padscore .pwinbtn,.padscore .psumbtn{font-size:15px;padding:3px 14px}
+.psc.psc1{border-color:#FFC83D;box-shadow:0 2px 8px rgba(255,200,61,.5)}
+.padsp{flex:1}
+.padbtn{background:#E2448F;color:#fff;border:0;border-radius:999px;font:700 22px 'Heebo',sans-serif;padding:9px 26px;cursor:pointer}
+.padbtn:disabled{opacity:.6}
+.padbtn2{background:#fff;color:var(--deep);border:1px solid var(--line);border-radius:999px;font:700 21px 'Heebo',sans-serif;padding:8px 22px;cursor:pointer}
+.padico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.padico svg{width:22px;height:22px;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.padbody{flex:1;min-height:0;overflow:auto;padding:22px 28px}
+.padempty{background:rgba(255,255,255,.85);border-radius:16px;padding:22px;font-size:24px;color:var(--muted);text-align:center;max-width:620px;margin:40px auto}
+.pwall{display:flex;gap:18px;align-items:flex-start}
+.pcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.pshelves{display:flex;gap:18px;min-height:100%;align-items:flex-start}
+.pshelf{flex:0 0 320px;background:rgba(255,255,255,.45);border-radius:18px;padding:10px}
+.pshh{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 10px}
+.pshh b{font-size:24px;color:var(--ink)}
+.padaddto{width:36px;height:36px;border-radius:50%;border:0;background:#E2448F;color:#fff;font:700 24px/1 'Heebo';cursor:pointer}
+.pshc .pc{margin-bottom:12px}
+.pc{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(11,79,124,.12);overflow:hidden}
+.pcimg{display:block;width:100%;max-height:300px;object-fit:cover;cursor:zoom-in}
+.pcar{position:relative}
+.pcarr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.pcarr svg{width:22px;height:22px;fill:none;stroke:var(--deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pcarr:hover{background:#fff}.pcp{right:8px}.pcn{left:8px}
+.pcdots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.pcdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.45)}.pcdots i.on{background:#fff}
+.pshmain .pcar{max-width:62%;height:100%;display:flex;align-items:center;justify-content:center}.pshmain .pcar .pshimg{max-width:100%;max-height:100%}
+.pshmain .pcarr{width:56px;height:56px}.pshmain .pcarr svg{width:30px;height:30px}.pshmain .pcp{right:14px}.pshmain .pcn{left:14px}.pshmain .pcdots{bottom:14px}
+.pthumbs{display:flex;flex-wrap:wrap;gap:10px}.pthumbs:empty{display:none}
+.pthumbs span{position:relative;width:78px;height:78px}.pthumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pthumbs button{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;border:0;background:#E2448F;color:#fff;font:700 18px/1 'Heebo';cursor:pointer;padding:0}
+.zarr{display:none;position:absolute;top:50%;transform:translateY(-50%);width:64px;height:64px;border-radius:50%;border:0;background:#fff;cursor:pointer;align-items:center;justify-content:center;padding:0;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.zarr svg{width:34px;height:34px;fill:none;stroke:var(--deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#zoom.multi .zarr{display:flex}.zp{right:30px}.zn{left:30px}
+.pcb{padding:12px 16px 6px;display:flex;flex-direction:column;gap:4px}
+.pct{font-size:23px;color:var(--ink);line-height:1.3}
+.pctx{margin:0;font-size:20px;line-height:1.45;color:var(--body)}
+.pcl{font-size:17px;color:var(--blue);direction:ltr;text-align:right;word-break:break-all}
+.pcw{font-size:17px;font-weight:700;color:#8A5A00}
+.pcf{display:flex;align-items:center;gap:6px;padding:4px 10px 10px}
+.pcf button{display:flex;align-items:center;gap:4px;border:0;background:transparent;cursor:pointer;font:700 18px 'Heebo',sans-serif;color:var(--muted);padding:4px 6px;border-radius:10px}
+.pcf button:hover{background:#F4FAFD}
+.pcf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pclike.on{color:#E2448F}.pclike.on svg{fill:#E2448F}
+.pccs{border-top:1px solid var(--line);padding:8px 14px 12px;display:flex;flex-direction:column;gap:6px;background:#FAFCFD}
+.pcc{font-size:18px;line-height:1.4}.pcc b{color:#8A5A00}
+.pccf{display:flex;gap:6px}
+.pccf input{min-width:0;border:1px solid #B8CFDA;border-radius:10px;padding:6px 10px;font:500 17px 'Heebo',sans-serif}
+.pccn{flex:0 0 74px}.pcct{flex:1}
+.pccs-send{border:0;background:var(--deep);color:#fff;border-radius:10px;font:700 16px 'Heebo';padding:0 10px;cursor:pointer}
+.pad.dark .padhd{background:rgba(255,255,255,.88)}
+.pad.dark .pshh b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.padov{position:absolute;inset:0;background:rgba(20,40,55,.35);display:none;align-items:center;justify-content:center;z-index:5}
+.padov.on{display:flex}
+.padpanel{background:#fff;border-radius:22px;padding:24px 28px;width:720px;max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.padpanel h3{margin:0;font-size:28px;color:var(--deep)}
+.padpanel input:not([type=checkbox]):not([type=radio]),.padpanel textarea,.padpanel select{width:100%;border:2px solid #5CE1E6;border-radius:12px;padding:8px 14px;font:500 21px 'Heebo',sans-serif;background:#fff}
+.padpanel input:focus,.padpanel textarea:focus{outline:none;border-color:#E2448F}
+.padpanel textarea{height:120px;resize:none}
+.pfr{display:flex;gap:10px;align-items:center}
+.pfr .pf-name{flex:0 0 220px}
+.pf-rm{font-size:18px;white-space:nowrap}
+.pfb{display:flex;gap:10px;align-items:center}
+.pf-msg{font-size:19px;color:var(--deep)}
+.pfl{display:flex;flex-direction:column;gap:6px;font-size:20px;font-weight:700;color:var(--ink)}
+.pslay{display:flex;gap:24px;font-weight:500}
+.psbg{display:flex;gap:10px;flex-wrap:wrap}
+.psw{width:56px;height:56px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.psw.on{box-shadow:0 0 0 3px #E2448F}
+.padshow{position:absolute;inset:0;z-index:6;background:#10212E;display:none;flex-direction:column;color:#fff}
+.padshow.on{display:flex}
+.pshtop{display:flex;align-items:center;gap:12px;padding:16px 26px}
+.pshn{font-size:22px;font-weight:700;opacity:.8}
+.pshbtn{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:400 34px/1 'Heebo',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pshbtn:hover{background:rgba(255,255,255,.26)}
+.pshbtn svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.psh-auto svg path{fill:#fff}
+.pshmain{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:40px;padding:0 120px 40px}
+.pshimg{max-width:62%;max-height:100%;object-fit:contain;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.pshtxt{flex:0 1 460px;display:flex;flex-direction:column;gap:14px}
+.pshmain.noimg .pshtxt{flex-basis:900px;text-align:center;align-items:center}
+.psht{font-size:44px;line-height:1.2}
+.pshmain.noimg .psht{font-size:56px}
+.pshp{margin:0;font-size:28px;line-height:1.5;opacity:.92;max-height:420px;overflow:auto}
+.pshl{font-size:22px;color:#7FD7F5;direction:ltr}
+.pshw{font-size:26px;font-weight:700;color:#FFD166}
+.pshnav{position:absolute;top:50%;transform:translateY(-50%);width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.14);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pshnav:hover{background:rgba(255,255,255,.26)}
+.pshnav:disabled{opacity:.25;cursor:default}
+.pshnav svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.psh-prev{right:26px}.psh-next{left:26px}
+.pclink{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;background:#F7FBFD;margin-top:4px}
+.pclink img{display:block;width:100%;max-height:200px;object-fit:cover}
+.pclt{padding:8px 12px 0;font-size:19px;font-weight:700;color:var(--ink);line-height:1.3}
+.pcld{padding:0 12px 8px;font-size:16px;color:var(--muted);direction:ltr;text-align:right}
+.pcaud{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.pcaud audio{width:100%;height:40px}
+.pcaud a,.pshaud a{font-size:16px;color:var(--blue);word-break:break-all}
+.pcfile{display:flex;align-items:center;gap:8px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#F7FBFD;text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;word-break:break-all}
+.pcfile svg{flex:0 0 24px;width:24px;height:24px;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfile2{background:#FFD166}
+.pf-fname{font-size:18px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pshlink{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);text-decoration:none;color:#fff}
+.pshlink .pclt{padding:0;color:#fff;font-size:26px}.pshlink .pcld{padding:0;color:#7FD7F5;font-size:20px}
+.pshaud{display:flex;flex-direction:column;gap:8px}.pshaud audio{width:100%;min-width:420px}.pshaud a{color:#7FD7F5;font-size:20px}
+.pshframe{width:62%;height:100%;border:0;border-radius:16px;background:#000}
+.pshmain .pcfile{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);font-size:22px}.pshmain .pcfile svg{stroke:#fff}
+.pcask{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#FFF1F6;border-top:1px solid #F7C6DA;font-size:18px;font-weight:700;color:#8A1E4F}
+.pcask span{flex:1}
+.pcyes,.pcno{border:0;border-radius:999px;padding:6px 16px;font:700 17px 'Heebo',sans-serif;cursor:pointer}
+.pcyes{background:#E2448F;color:#fff}.pcno{background:#fff;color:var(--deep);border:1px solid var(--line)}
+.pc[data-drag]{cursor:grab;touch-action:none}
+.padghost{position:fixed;z-index:9999;pointer-events:none;opacity:.9;transform:rotate(2deg);box-shadow:0 14px 30px rgba(0,0,0,.25);margin:0}
+.pc.dragging{opacity:.4}
+.pshelf.over{outline:3px dashed #E2448F;outline-offset:-3px;background:rgba(255,255,255,.7)}
+.padfab{position:absolute;left:32px;bottom:28px;z-index:4;width:76px;height:76px;border-radius:50%;border:0;background:#E2448F;color:#fff;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(226,68,143,.4);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.padfab svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.padfab:hover{transform:scale(1.07)}
+.padbody{padding-bottom:110px}
+
+/* ===== הסגנון של מידע מהימן: כחול כהה, הילות צבעוניות ===== */
+:root{--deep:#FFFFFF;--ink:#F2F3F5;--body:#C9CDD4;--muted:#A3ABBA;--line:rgba(255,255,255,.14);--blue:#7CC8FF;--gold:#F2B53A;--panel:#13254A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B1B36;font-family:'Heebo',sans-serif;direction:rtl;color:var(--ink)}
+.pad{height:100vh;background:#0B1B36}
+.padhd{min-height:120px;padding:18px 30px;background:linear-gradient(270deg,rgba(11,27,54,.95) 25%,rgba(11,27,54,.35)),url(assets/board-hero.jpg) center/cover no-repeat,linear-gradient(120deg,#1A2F6B,#3B1E6E);border-bottom:1px solid rgba(124,200,255,.25);box-shadow:0 10px 40px -20px #7C5CFF;backdrop-filter:none}
+.pad.dark .padhd{background:linear-gradient(270deg,rgba(11,27,54,.95) 25%,rgba(11,27,54,.35)),url(assets/board-hero.jpg) center/cover no-repeat,linear-gradient(120deg,#1A2F6B,#3B1E6E)}
+.padttl{font-size:40px;font-weight:900;color:#fff;text-shadow:0 0 24px rgba(124,200,255,.5)}
+.padico{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.padico svg{stroke:#fff}
+.padscore{background:rgba(255,255,255,.04)}
+.psc,.pwinr,.pwinx,.psumbtn{background:var(--panel);border-color:rgba(255,255,255,.18)}
+.pwinbtn,.pccs-send,.psum th{background:var(--gold);color:#111}
+.psum tfoot td{background:#2A2A1A}
+.padbtn,.padaddto,.pthumbs button,.pcyes{background:var(--gold);color:#111}
+.padbtn2,.pcno{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.padempty{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted)}
+.pc{--c:#7CC8FF;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,#152A52),#10203F);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 14px 34px -16px color-mix(in srgb,var(--c) 75%,transparent)}
+.pcol:nth-child(4n+1) .pc{--c:#7CC8FF}.pcol:nth-child(4n+2) .pc{--c:#A78BFA}.pcol:nth-child(4n+3) .pc{--c:#2DD4BF}.pcol:nth-child(4n+4) .pc{--c:#F2B53A}
+.pcw,.pcc b{color:var(--gold)}
+.pcf button:hover{background:rgba(255,255,255,.06)}
+.pclike.on{color:#FF5A5F}.pclike.on svg{fill:#FF5A5F}
+.pccs{background:rgba(0,0,0,.18)}
+.pccf input,.padpanel input:not([type=checkbox]):not([type=radio]),.padpanel textarea,.padpanel select{background:#0B1B36;color:#fff;border-color:rgba(124,200,255,.45)}
+.padpanel input:focus,.padpanel textarea:focus{border-color:var(--gold)}
+.pclink,.pcfile{background:rgba(255,255,255,.05);border-color:var(--line)}
+.pcfile svg{stroke:#7CC8FF}
+.pcarr{background:rgba(11,27,54,.85)}.pcarr svg{stroke:#fff}
+.padov{background:rgba(4,10,24,.6)}
+.padpanel{background:var(--panel);border:1px solid rgba(124,200,255,.3);box-shadow:0 0 60px -10px #7C5CFF}
+.pshelf{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.pshelf.over{outline-color:var(--gold);background:rgba(255,255,255,.1)}
+.pcask{background:#2A1424;border-color:#6B2A4B;color:#FFC2D9}
+.pfile2{background:var(--gold);color:#111}
+.pfile{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;background:rgba(124,200,255,.16);color:#fff;border:1px solid rgba(124,200,255,.4)}
+.pfile.pfile2{color:#111;border:0}
+.psw.on{box-shadow:0 0 0 3px var(--gold)}
+.padfab{background:var(--gold);box-shadow:0 0 34px -4px var(--gold)}
+.padfab svg{stroke:#111}
+.padshow{background:#071226}
+.sig{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#5E6A82;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI</div>
+<script>
+/* כתובת הסקריפט משאבי-השתלמות.gs (מסתיימת ב-exec). ריק = הלוח עוד לא מחובר */
+const IDEAS_API='';
+/* מספר המפגש: board.html?s=2 */
+const SESSION=new URLSearchParams(location.search).get('s')||'1';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function jsonp(url){return new Promise((ok,fail)=>{const cb='cbJ'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');const t=setTimeout(()=>{fail(new Error('timeout'));sc.remove()},15000);
+  window[cb]=r=>{clearTimeout(t);ok(r);sc.remove();delete window[cb]};sc.onerror=()=>{clearTimeout(t);fail(new Error('net'))};sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.body.appendChild(sc)})}
+function shrinkImage(file){return new Promise((ok,fail)=>{const r=new FileReader();r.onerror=fail;r.onload=()=>{const im=new Image();im.onerror=fail;im.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};im.src=r.result};r.readAsDataURL(file)})}
+
+/* ===== לוח התוצרים (כמו פדלט): קיר חופשי או מדפים, פוסטים, לייקים ותגובות =====
+   הכול נשמר בגיליון דרך הסקריפט משאבי-השתלמויות.gs */
+const PAD_ID='products-'+SESSION;
+/* שם הקורס: הקבצים נשמרים בדרייב בתיקייה "תוצרי השתלמויות" > COURSE */
+const COURSE='מידע מהימן';
+const PAD_BG={night:'radial-gradient(70% 60% at 85% 0%,rgba(124,92,255,.22),transparent 60%),radial-gradient(60% 50% at 10% 100%,rgba(45,212,191,.14),transparent 60%),#0B1B36',sky:'linear-gradient(135deg,#CFE8FA,#EEF9FC)',mint:'linear-gradient(135deg,#CFF3E6,#F1FFF8)',peach:'linear-gradient(135deg,#FFD9C7,#FFF3EA)',lemon:'linear-gradient(135deg,#FFEDA8,#FFFAE3)',lavender:'linear-gradient(135deg,#DCD2FF,#F5F1FF)',pink:'linear-gradient(135deg,#FFD3E3,#FFF2F7)',cork:'radial-gradient(#B9895B 1.2px,transparent 1.6px) 0 0/16px 16px,#D6A97B',navy:'linear-gradient(135deg,#0B4F7C,#2B78C5)'};
+const PAD_BG_NAMES={night:'לילה',sky:'שמיים',mint:'מנטה',peach:'אפרסק',lemon:'לימון',lavender:'לבנדר',pink:'ורוד',cork:'שעם',navy:'כחול כהה'};
+const IC={pdf:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>',file:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',play:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>',auto:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',shrink:'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+ bubble:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',
+ bin:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'};
+let PAD=null,padTimer=null,padOpenC=new Set(),padTries=0;
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let PAD_CLIENT=lsGet('padClient','');if(!PAD_CLIENT){PAD_CLIENT='c'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);lsSet('padClient',PAD_CLIENT)}
+const padTokens=()=>{try{return JSON.parse(lsGet('padTokens','{}'))||{}}catch(e){return {}}};
+const padEditorKey=()=>lsGet('padEditorKey','');
+const padIsEditor=()=>!!padEditorKey();
+const padMine=id=>!!padTokens()[id];
+const nl2br=t=>esc(t).replace(/\n/g,'<br>');
+function padBg(v){if(!v)return PAD_BG.night;if(PAD_BG[v])return PAD_BG[v];if(/^https?:\/\//.test(v))return `center/cover no-repeat url("${v.replace(/"/g,'')}")`;return PAD_BG.night}
+function padPost(body){if(!IDEAS_API)return Promise.reject(new Error('nolink'));return fetch(IDEAS_API,{method:'POST',body:JSON.stringify(Object.assign({board:PAD_ID,course:COURSE},body))}).then(r=>r.json()).then(r=>{if(!r||!r.ok)throw new Error(r&&r.error||'שגיאה');return r})}
+function padLoad(){if(!IDEAS_API){if(padTries++<20)setTimeout(padLoad,700);else padMsg('הלוח עוד לא מחובר.');return}
+  jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(PAD_ID)).then(r=>{if(!r||!r.ok)throw new Error();PAD=r;padRender()}).catch(()=>{if(!PAD)padMsg('לא הצלחנו לטעון את הלוח. נסו לרענן.')})}
+function padMsg(t){const b=document.querySelector('.padbody');if(b)b.innerHTML=`<div class="padempty">${esc(t)}</div>`}
+function padHTML(){return `<div class="pad"><div class="padhd"><b class="padttl">תוצרי השיעור</b><span class="padsp"></span>
+  <button class="padico padpdf" type="button" title="הורדה כ-PDF">${IC.pdf}</button><button class="padico padplay" type="button" title="הקרנה">${IC.play}</button><button class="padico padfull" type="button" title="מסך מלא">${document.fullscreenElement?IC.shrink:IC.full}</button><button class="padico padgear" type="button" title="עריכת הלוח">${IC.gear}</button><button class="padico padlock" type="button" title="כניסת עורכת">${IC.gear}</button></div>
+  <div class="padscore"></div><div class="padbody"><div class="padempty">טוען את הלוח...</div></div><button class="padfab padadd" type="button" title="פוסט חדש" aria-label="פוסט חדש"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><div class="padshow"></div><div class="padov"></div></div>`}
+const PAD_MAX_FILE=20*1024*1024;
+const driveView=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+const drivePlay=id=>'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
+const driveFrame=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
+const padDomain=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const padImgs=p=>String(p.image||'').split(/\s+/).filter(Boolean);
+const padPicture=p=>padImgs(p)[0]||(p.preview&&p.preview.i)||'';
+const PAD_MAX_IMGS=10;
+/* כמה תמונות בפוסט: חיצים ימינה ושמאלה */
+/* דרייב חוסם לפעמים כשנטענות הרבה תמונות יחד: מנסים שוב */
+function padImgRetry(i){const n=+(i.dataset.r||0);if(n>=4)return;i.dataset.r=n+1;setTimeout(()=>{i.src=i.src.replace(/&r=\d+$/,'')+'&r='+(n+1)},1500*(n+1)+Math.random()*1500)}
+function padCar(list,cls){if(!list.length)return '';if(list.length===1)return `<img class="${cls}" src="${esc(list[0])}" alt="" onerror="padImgRetry(this)">`;
+  return `<div class="pcar" data-imgs="${esc(list.join(' '))}" data-i="0"><img class="${cls}" src="${esc(list[0])}" alt="" onerror="padImgRetry(this)"><button class="pcarr pcp" type="button" title="הקודם">${IC.prev}</button><button class="pcarr pcn" type="button" title="הבא">${IC.next}</button><span class="pcdots">${list.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span></div>`}
+function padCarGo(car,d){const L=car.dataset.imgs.split(' '),i=((+car.dataset.i||0)+d+L.length)%L.length;car.dataset.i=i;car.querySelector('img').src=L[i];car.querySelectorAll('.pcdots i').forEach((x,k)=>x.classList.toggle('on',k===i))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.pcarr,.zarr');if(!b)return;e.preventDefault();e.stopPropagation();const d=b.classList.contains('pcn')||b.classList.contains('zn')?1:-1;
+  if(b.classList.contains('pcarr')){padCarGo(b.closest('.pcar'),d);return}
+  const z=document.getElementById('zoom'),L=z._list||[];if(L.length<2)return;z._i=(z._i+d+L.length)%L.length;z.querySelector('img').src=L[z._i]},true);
+function padLinkHTML(p,big){if(!p.link)return '';const pv=p.preview||{},d=padDomain(p.link);const showImg=pv.i&&!p.image;
+  return `<a class="${big?'pshlink':'pclink'}" href="${esc(p.link)}" target="_blank" rel="noopener">${showImg&&!big?`<img src="${esc(pv.i)}" alt="" loading="lazy">`:''}<span class="pclt">${esc(pv.t||d)}</span><span class="pcld">${esc(d)}</span></a>`}
+function padFileHTML(p,big){if(!p.file)return '';const t=p.fileType||'';
+  if(/^audio\//.test(t))return `<div class="${big?'pshaud':'pcaud'}"><audio controls preload="none" src="${drivePlay(p.file)}"></audio><a href="${driveView(p.file)}" target="_blank" rel="noopener">${esc(p.fileName||'קובץ שמע')}</a></div>`;
+  if(big&&(/^video\//.test(t)||t==='application/pdf'))return `<iframe class="pshframe" src="${driveFrame(p.file)}" allow="autoplay" allowfullscreen></iframe>`;
+  return `<a class="pcfile" href="${driveView(p.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(p.fileName||'קובץ')}</span></a>`}
+/* גרירה ממדף למדף: רק לעורכת, ורק בפריסת מדפים */
+let padDragId='';
+const padCanDrag=()=>padIsEditor()&&(PAD.settings||{}).layout==='shelves'&&((PAD.settings||{}).shelves||[]).length>0;
+function padDragInit(root){let st=null;
+  const shelfAt=(x,y)=>[...root.querySelectorAll('.pshelf')].find(el=>{const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom});
+  const clear=()=>root.querySelectorAll('.dragging,.pshelf.over').forEach(x=>x.classList.remove('dragging','over'));
+  root.addEventListener('pointerdown',e=>{if(e.button!==0)return;const c=e.target.closest('.pc[data-drag]');if(!c||e.target.closest('button,a,input,textarea,audio,select'))return;st={c,x:e.clientX,y:e.clientY,ghost:null}});
+  document.addEventListener('pointermove',e=>{if(!st)return;
+    if(!st.ghost){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)<8)return;const r=st.c.getBoundingClientRect();
+      const g=st.c.cloneNode(true);g.classList.add('padghost');const z=1;
+      Object.assign(g.style,{zoom:z,width:r.width/z+'px',left:r.left/z+'px',top:r.top/z+'px'});document.body.appendChild(g);st.ghost=g;st.dx=e.clientX-r.left;st.dy=e.clientY-r.top;padDragId=st.c.dataset.id;st.c.classList.add('dragging')}
+    e.preventDefault();const z=parseFloat(st.ghost.style.zoom)||1;st.ghost.style.left=(e.clientX-st.dx)/z+'px';st.ghost.style.top=(e.clientY-st.dy)/z+'px';
+    const sh=shelfAt(e.clientX,e.clientY);root.querySelectorAll('.pshelf.over').forEach(x=>x!==sh&&x.classList.remove('over'));if(sh)sh.classList.add('over')});
+  const end=e=>{if(!st)return;const s0=st;st=null;if(!s0.ghost)return;s0.ghost.remove();const sh=shelfAt(e.clientX,e.clientY);const id=padDragId;padDragId='';clear();
+    const p=PAD.posts.find(x=>x.id===id);if(!sh||!p){padRender();return}const to=sh.dataset.shelf||'';if((p.shelf||'')===to){padRender();return}
+    p.shelf=to;padRender();
+    padPost({action:'padEdit',id,editorKey:padEditorKey(),token:padTokens()[id]||'',post:{name:p.name,title:p.title,text:p.text,link:p.link,shelf:to}}).then(()=>padLoad()).catch(err=>{alert('לא הועבר: '+err.message);padLoad()})};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',e=>{if(st&&st.ghost)st.ghost.remove();st=null;padDragId='';clear();padRender()})}
+function padCard(p){const likes=(PAD.likes[p.id]||[]),liked=likes.includes(PAD_CLIENT),cms=PAD.comments.filter(c=>c.post===p.id),open=padOpenC.has(p.id),can=padMine(p.id)||padIsEditor();
+  return `<article class="pc" data-id="${esc(p.id)}"${padCanDrag()?' data-drag="1"':''}>${padCar(padImgs(p),'pcimg')}
+   <div class="pcb">${p.title?`<b class="pct">${esc(p.title)}</b>`:''}${p.text?`<p class="pctx">${nl2br(p.text)}</p>`:''}${padLinkHTML(p)}${padFileHTML(p)}<span class="pcw">${esc(p.name)}</span></div>
+   <div class="pcf"><button class="pclike${liked?' on':''}" type="button">${IC.heart}<span>${likes.length||''}</span></button><button class="pccm" type="button">${IC.bubble}<span>${cms.length||''}</span></button><span class="padsp"></span>${can?`<button class="pcedit" type="button" title="עריכה">${IC.pen}</button><button class="pcdel" type="button" title="מחיקה">${IC.bin}</button>`:''}</div>
+   ${open?`<div class="pccs">${cms.map(c=>`<div class="pcc"><b>${esc(c.name)}</b> ${nl2br(c.text)}</div>`).join('')}<div class="pccf"><input class="pccn" maxlength="40" placeholder="שם" value="${esc(lsGet('ideaName',''))}"><input class="pcct" maxlength="500" placeholder="כתבו תגובה..."><button class="pccs-send" type="button">שליחה</button></div></div>`:''}</article>`}
+/* נקודות: 10 נקודות לכל פוסט שמעלים ללוח, לפי השם שנכתב בפוסט */
+const PAD_PTS=10;
+function padPoints(root){const el=root.querySelector('.padscore');if(!el)return;const m=new Map();
+  PAD.posts.forEach(p=>{const n=String(p.name||'').replace(/\s+/g,' ').trim();if(n)m.set(n,(m.get(n)||0)+PAD_PTS)});
+  const L=[...m].sort((a,b)=>b[1]-a[1]);
+  el.innerHTML=L.length?`<b class="psctl">נקודות</b><button type="button" class="pwinbtn">הכרזת הזוכים</button>${padIsEditor()?'<button type="button" class="psumbtn">טבלת סיכום</button>':''}`+L.map(([n,v],i)=>`<span class="psc${i===0?' psc1':''}"><span>${esc(n)}</span><em>${v}</em></span>`).join(''):'';
+  el.style.display=L.length?'':'none';PAD_RANK=L}
+let PAD_RANK=[];
+function padSummary(){if(!padIsEditor()||!PAD_RANK.length)return;const tot=PAD_RANK.reduce((x,r)=>x+r[1],0);
+  padOverlay(`<div class="psum"><b class="pwint">טבלת סיכום</b><div class="psumw"><table><thead><tr><th>#</th><th>שם</th><th>תוצרים</th><th>נקודות</th></tr></thead><tbody>${PAD_RANK.map(([n,v],i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td><td>${v/PAD_PTS}</td><td>${v}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>סך הכול: ${PAD_RANK.length} משתתפים</td><td>${tot/PAD_PTS}</td><td>${tot}</td></tr></tfoot></table></div><button type="button" class="pwinx">סגירה</button></div>`)}
+function padWinners(){const vals=[...new Set(PAD_RANK.map(x=>x[1]))].slice(0,3);if(!vals.length)return;
+  const pl=['מקום ראשון','מקום שני','מקום שלישי'];
+  padOverlay(`<div class="pwin"><b class="pwint">הזוכים שלנו</b>${vals.map((v,i)=>`<div class="pwinr pwin${i+1}"><span class="pwinp">${pl[i]}</span><b class="pwinn">${PAD_RANK.filter(x=>x[1]===v).map(x=>esc(x[0])).join(', ')}</b><em>${v} נקודות</em></div>`).join('')}<div class="pwinc">כל הכבוד לכל מי שהעלה תוצר!</div><button type="button" class="pwinx">סגירה</button></div>`)}
+function padRender(){const root=document.querySelector('.pad');if(!root||!PAD)return;const S=PAD.settings||{};
+  root.style.background=padBg(S.bg);root.classList.add('dark');
+  root.querySelector('.padttl').textContent=S.title||'תוצרי השיעור';root.querySelector('.padgear').style.display=padIsEditor()?'':'none';root.querySelector('.padpdf').style.display=padIsEditor()?'':'none';root.querySelector('.padlock').style.display=padIsEditor()?'none':'';
+  padPoints(root);
+  const posts=PAD.posts.slice().reverse(),body=root.querySelector('.padbody');
+  const keep=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.pccf');if(keep||padDragId||root.querySelector('.pcask'))return;
+  if(S.layout==='shelves'&&(S.shelves||[]).length){const shelves=S.shelves.slice();const other=posts.filter(p=>!shelves.includes(p.shelf));
+    body.innerHTML=`<div class="pshelves">${shelves.map(sh=>`<section class="pshelf" data-shelf="${esc(sh)}"><div class="pshh"><b>${esc(sh)}</b><button class="padaddto" data-shelf="${esc(sh)}" type="button" title="פוסט חדש במדף">+</button></div><div class="pshc">${posts.filter(p=>p.shelf===sh).map(padCard).join('')}</div></section>`).join('')}${other.length?`<section class="pshelf" data-shelf=""><div class="pshh"><b>שונות</b></div><div class="pshc">${other.map(padCard).join('')}</div></section>`:''}</div>`}
+  else body.innerHTML=posts.length?`<div class="pwall">${[0,1,2,3].map(c=>`<div class="pcol">${posts.filter((p,i)=>i%4===c).map(padCard).join('')}</div>`).join('')}</div>`:'<div class="padempty">עוד אין פוסטים. לחצו על הפלוס למטה.</div>'}
+function padOverlay(html){const ov=document.querySelector('.padov');ov.innerHTML=`<div class="padpanel">${html}</div>`;ov.classList.add('on')}
+function padClose(){const ov=document.querySelector('.padov');if(ov){ov.classList.remove('on');ov.innerHTML=''}}
+let padNew=[],padKeep=[];
+let padFile=null;
+function padForm(p,shelf){padNew=[];padKeep=padImgs(p||{});padFile=null;const S=PAD.settings||{};const shelves=S.layout==='shelves'?(S.shelves||[]):[];p=p||{};
+  padOverlay(`<h3>${p.id?'עריכת הפוסט':'פוסט חדש'}</h3>
+   <div class="pfr"><input class="pf-name" maxlength="40" placeholder="השם שלי" value="${esc(p.name||lsGet('ideaName',''))}">${shelves.length?`<select class="pf-shelf">${shelves.map(s=>`<option${(p.shelf||shelf)===s?' selected':''}>${esc(s)}</option>`).join('')}</select>`:''}</div>
+   <input class="pf-title" maxlength="120" placeholder="כותרת" value="${esc(p.title||'')}">
+   <textarea class="pf-text" maxlength="1500" placeholder="מה רוצים לספר?">${esc(p.text||'')}</textarea>
+   <div class="pfr"><label class="pfile">הוספת תמונות<input type="file" accept="image/*" multiple hidden></label><input class="pf-link" maxlength="500" placeholder="קישור (לא חובה)" dir="ltr" value="${esc(p.link||'')}"></div>
+   <div class="pthumbs"></div>
+   <div class="pfr"><label class="pfile pfile2">${p.file?'החלפת קובץ':'הוספת קובץ'}<input type="file" accept="audio/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip" hidden></label><span class="pf-fname">${p.file?esc(p.fileName||'קובץ'):'שמע, וידאו, PDF או מסמך, עד 20MB'}</span>${p.file?'<label class="pf-rm"><input type="checkbox" class="pf-nofile"> בלי קובץ</label>':''}</div>
+   <div class="pfb"><button class="padbtn pf-save" type="button">${p.id?'שמירה':'פרסום'}</button><button class="padbtn2 pf-cancel" type="button">ביטול</button><span class="pf-msg"></span></div>`);
+  const ov=document.querySelector('.padov');ov.dataset.edit=p.id||'';
+  ov.querySelector('.pfile2 input').onchange=e=>{const f=e.target.files[0];if(!f)return;const nm=ov.querySelector('.pf-fname'),msg=ov.querySelector('.pf-msg');
+    if(f.size>PAD_MAX_FILE){padFile=null;e.target.value='';msg.textContent='הקובץ גדול מדי. עד 20MB.';return}msg.textContent='';
+    const r=new FileReader();r.onload=()=>{padFile={name:f.name,type:f.type||'application/octet-stream',data:String(r.result).split(',')[1]||''};nm.textContent=f.name};r.readAsDataURL(f)};
+  const th=ov.querySelector('.pthumbs'),draw=()=>{th.innerHTML=padKeep.map((u,i)=>`<span><img src="${esc(u)}" alt=""><button type="button" data-k="${i}" title="הסרה">×</button></span>`).join('')+padNew.map((d,i)=>`<span><img src="data:image/jpeg;base64,${d}" alt=""><button type="button" data-n="${i}" title="הסרה">×</button></span>`).join('')};draw();
+  th.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!=null)padKeep.splice(+b.dataset.k,1);else padNew.splice(+b.dataset.n,1);draw()};
+  ov.querySelector('.pfile:not(.pfile2) input').onchange=async e=>{const msg=ov.querySelector('.pf-msg');const fs=[...e.target.files];e.target.value='';
+    for(const f of fs){if(padKeep.length+padNew.length>=PAD_MAX_IMGS){msg.textContent='עד '+PAD_MAX_IMGS+' תמונות בפוסט.';break}try{padNew.push(await shrinkImage(f));draw()}catch(er){msg.textContent='לא הצלחנו לקרוא תמונה.'}}}}
+function padSave(){const ov=document.querySelector('.padov'),msg=ov.querySelector('.pf-msg'),btn=ov.querySelector('.pf-save'),id=ov.dataset.edit;
+  const post={name:ov.querySelector('.pf-name').value.trim(),title:ov.querySelector('.pf-title').value.trim(),text:ov.querySelector('.pf-text').value.trim(),link:ov.querySelector('.pf-link').value.trim(),shelf:(ov.querySelector('.pf-shelf')||{}).value||''};
+  if(!post.name){msg.textContent='כתבו את השם שלכם.';return}if(!post.title&&!post.text&&!padNew.length&&!padFile&&!post.link&&!id){msg.textContent='הפוסט ריק.';return}
+  lsSet('ideaName',post.name);btn.disabled=true;msg.textContent=padFile?'מעלה קובץ...':padNew.length?'מעלה תמונה...':'שומר...';
+  const body={post,file:padFile,images:padNew.map(d=>({type:'image/jpeg',data:d})),image:padNew[0]?{type:'image/jpeg',data:padNew[0]}:null};
+  const req=id?padPost(Object.assign(body,{action:'padEdit',id,token:padTokens()[id]||'',editorKey:padEditorKey(),keep:padKeep,removeImage:!padKeep.length&&!padNew.length,removeFile:!!(ov.querySelector('.pf-nofile')||{}).checked})):padPost(Object.assign(body,{action:'padAdd'}));
+  req.then(r=>{if(r.token){const t=padTokens();t[r.id]=r.token;lsSet('padTokens',JSON.stringify(t))}padClose();padLoad()}).catch(e=>{msg.textContent=e.message==='nolink'?'הלוח עוד לא מחובר.':'לא הצלחנו לשמור: '+e.message;btn.disabled=false})}
+function padSettingsForm(){const S=PAD.settings||{};padOverlay(`<h3>עריכת הלוח</h3>
+   <label class="pfl">שם הלוח<input class="ps-title" maxlength="80" value="${esc(S.title||'תוצרי השיעור')}"></label>
+   <div class="pfl">פריסה<div class="pslay"><label><input type="radio" name="pslay" value="wall"${S.layout!=='shelves'?' checked':''}> קיר חופשי</label><label><input type="radio" name="pslay" value="shelves"${S.layout==='shelves'?' checked':''}> מדפים עם נושאים</label></div></div>
+   <label class="pfl ps-shw">המדפים (כל נושא בשורה נפרדת)<textarea class="ps-shelves" rows="4">${esc((S.shelves||[]).join('\n'))}</textarea></label>
+   <div class="pfl">רקע<div class="psbg">${Object.keys(PAD_BG).map(k=>`<button type="button" class="psw${(S.bg||'night')===k?' on':''}" data-bg="${k}" title="${PAD_BG_NAMES[k]}" style="background:${PAD_BG[k]}"></button>`).join('')}</div>
+    <input class="ps-bgurl" dir="ltr" placeholder="או קישור לתמונת רקע" value="${/^https?:/.test(S.bg||'')?esc(S.bg):''}"></div>
+   <div class="pfb"><button class="padbtn ps-save" type="button">שמירה</button><button class="padbtn2 pf-cancel" type="button">ביטול</button><span class="pf-msg"></span></div>`);
+  const ov=document.querySelector('.padov');ov.dataset.bg=/^https?:/.test(S.bg||'')?'':(S.bg||'night')}
+function padSaveSettings(){const ov=document.querySelector('.padov'),msg=ov.querySelector('.pf-msg');const url=ov.querySelector('.ps-bgurl').value.trim();
+  const settings={title:ov.querySelector('.ps-title').value.trim(),layout:(ov.querySelector('input[name=pslay]:checked')||{}).value||'wall',shelves:ov.querySelector('.ps-shelves').value.split('\n').map(s=>s.trim()).filter(Boolean),bg:/^https?:\/\//.test(url)?url:(ov.dataset.bg||'night')};
+  msg.textContent='שומר...';padPost({action:'padSettings',editorKey:padEditorKey(),settings}).then(()=>{padClose();padLoad()}).catch(e=>{msg.textContent='לא נשמר: '+e.message})}
+function padLogin(){padOverlay(`<h3>כניסת עורכת</h3><input class="pl-key" type="password" placeholder="סיסמת העורכת"><div class="pfb"><button class="padbtn pl-go" type="button">כניסה</button><button class="padbtn2 pf-cancel" type="button">ביטול</button><span class="pf-msg"></span></div>`);document.querySelector('.pl-key').focus({preventScroll:true})}
+function padDoLogin(){const ov=document.querySelector('.padov'),k=ov.querySelector('.pl-key').value,msg=ov.querySelector('.pf-msg');msg.textContent='בודק...';
+  padPost({action:'padCheckEditor',editorKey:k}).then(r=>{if(!r.editor){msg.textContent='הסיסמה לא נכונה.';return}lsSet('padEditorKey',k);padClose();padRender()}).catch(()=>{msg.textContent='לא הצלחנו לבדוק.'})}
+function padFull(){if(document.fullscreenElement){document.exitFullscreen();return}const r=document.documentElement.requestFullscreen;if(r)r.call(document.documentElement).catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;document.body.classList.toggle('padfs',on&&!!document.querySelector('.pad'));const b=document.querySelector('.padfull');if(b){b.innerHTML=on?IC.shrink:IC.full;b.title=on?'יציאה ממסך מלא':'מסך מלא'}});
+/* הורדה כ-PDF: דף הדפסה של כל הלוח. בחלון ההדפסה בוחרים "שמירה כ-PDF" */
+function padPdf(){if(!PAD)return;const S=PAD.settings||{},title=S.title||'תוצרי השיעור';
+  const card=p=>{const pic=padPicture(p),pv=p.preview||{},cms=PAD.comments.filter(c=>c.post===p.id),lk=(PAD.likes[p.id]||[]).length;
+    return `<article>${(padImgs(p).length?padImgs(p):pic?[pic]:[]).map(u=>`<img data-src="${esc(u)}" alt="">`).join('')}<div class="b">${p.title?`<h3>${esc(p.title)}</h3>`:''}${p.text?`<p>${nl2br(p.text)}</p>`:''}
+    ${p.link?`<div class="l">${esc(pv.t||padDomain(p.link))}<br><span dir="ltr">${esc(p.link)}</span></div>`:''}
+    ${p.file?`<div class="l">קובץ: ${esc(p.fileName||'')}<br><span dir="ltr">${driveView(p.file)}</span></div>`:''}
+    <div class="w">${esc(p.name)}${lk?` · ${lk} לייקים`:''}</div>${cms.length?`<div class="c">${cms.map(c=>`<div><b>${esc(c.name)}:</b> ${nl2br(c.text)}</div>`).join('')}</div>`:''}</div></article>`};
+  const posts=PAD.posts.slice().reverse();let body;
+  if(S.layout==='shelves'&&(S.shelves||[]).length){const sh=S.shelves,other=posts.filter(p=>!sh.includes(p.shelf));
+    body=sh.map(x=>{const ps=posts.filter(p=>p.shelf===x);return ps.length?`<section><h2>${esc(x)}</h2><div class="g">${ps.map(card).join('')}</div></section>`:''}).join('')+(other.length?`<section><h2>שונות</h2><div class="g">${other.map(card).join('')}</div></section>`:'')}
+  else body=`<div class="g">${posts.map(card).join('')}</div>`;
+  const d=new Date().toLocaleDateString('he-IL');
+  const html=`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<style>@page{size:A4;margin:14mm}body{font-family:'Heebo',sans-serif;color:#1d2b36;margin:0}
+header{border-bottom:3px solid #E2448F;padding-bottom:8px;margin-bottom:14px}header h1{margin:0;font-size:26px;color:#0B4F7C}header div{font-size:13px;color:#667}
+h2{font-size:19px;color:#0B4F7C;margin:18px 0 8px;break-after:avoid}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border:1px solid #d5e3ec;border-radius:10px;overflow:hidden;break-inside:avoid}
+article img{display:block;width:100%;max-height:220px;object-fit:contain;background:#f3f7fa}
+.b{padding:8px 12px}h3{margin:0 0 4px;font-size:16px}p{margin:0 0 6px;font-size:13px;line-height:1.5}
+.l{font-size:11px;color:#0181C9;margin:4px 0;word-break:break-all}.w{font-size:12px;font-weight:700;color:#8A5A00;margin-top:4px}
+.c{border-top:1px solid #e6eef3;margin-top:6px;padding-top:4px;font-size:11.5px;line-height:1.45}
+footer{margin-top:16px;font-size:11px;color:#889;text-align:center}</style></head>
+<body><header><h1>${esc(title)}</h1><div>${posts.length} פרסומים · ${d}</div></header>${body||'<p>אין פרסומים</p>'}
+<footer>© שירה רוט זליקוביץ · הוראה יצירתית עם AI</footer></body></html>`;
+  let fr=document.getElementById('padPrint');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='padPrint';
+  Object.assign(fr.style,{position:'fixed',width:'0',height:'0',border:'0',right:'0',bottom:'0'});document.body.appendChild(fr);
+  const doc=fr.contentWindow.document;doc.open();doc.write(html);doc.close();
+  /* דרייב חוסם כשמבקשים הרבה תמונות יחד: טוענים 4 בכל פעם, עם ניסיון חוזר, ורק אז מדפיסים */
+  let printed=false;const go=()=>{if(printed)return;printed=true;padClose();try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){}};
+  const imgs=[...doc.images],N=imgs.length;if(!N){setTimeout(go,600);return}
+  padOverlay(`<h3>מכינים PDF</h3><p class="pf-pdfp" style="margin:0;font-size:22px">טוענים תמונות: 0 מתוך ${N}</p>`);
+  let next=0,fin=0;const prog=()=>{const el=document.querySelector('.pf-pdfp');if(el)el.textContent=`טוענים תמונות: ${fin} מתוך ${N}`};
+  const settle=()=>{fin++;prog();if(fin>=N)setTimeout(go,400);else pump()};
+  const load=(im,tries)=>{im.onload=settle;im.onerror=()=>{if(tries<4)setTimeout(()=>load(im,tries+1),1200*(tries+1)+Math.random()*800);else{im.remove();settle()}};im.src=im.dataset.src+(tries?'&r='+tries:'')};
+  const pump=()=>{while(next<N&&next-fin<4)load(imgs[next++],0)};pump();
+  setTimeout(()=>{if(!printed)go()},120000)}
+/* הקרנה: כל הפרסומים אחד אחרי השני, לפי הסדר בלוח */
+let SHOW={list:[],i:0,auto:null};
+function padShowList(){const S=PAD.settings||{},posts=PAD.posts.slice().reverse();
+  if(S.layout==='shelves'&&(S.shelves||[]).length){const sh=S.shelves;return sh.flatMap(x=>posts.filter(p=>p.shelf===x)).concat(posts.filter(p=>!sh.includes(p.shelf)))}return posts}
+function padShow(){if(!PAD||!PAD.posts.length)return;SHOW.list=padShowList();SHOW.i=0;document.querySelector('.padshow').classList.add('on');padShowDraw()}
+function padShowDraw(){const el=document.querySelector('.padshow');if(!el)return;const n=SHOW.list.length,p=SHOW.list[SHOW.i];if(!p)return;
+  el.innerHTML=`<div class="pshtop"><span class="pshn">${SHOW.i+1} מתוך ${n}</span><span class="padsp"></span><button class="pshbtn psh-auto" type="button" title="${SHOW.auto?'עצירה':'הקרנה אוטומטית'}">${SHOW.auto?IC.pause:IC.auto}</button><button class="pshbtn psh-x" type="button" title="סגירה">×</button></div>
+   <div class="pshmain${padPicture(p)||/^video\/|pdf$/.test(p.fileType||'')?'':' noimg'}">${padPicture(p)?(padImgs(p).length>1?padCar(padImgs(p),'pshimg'):`<img class="pshimg" src="${esc(padPicture(p))}" alt="">`):p.file&&/^video\/|pdf$/.test(p.fileType||'')?padFileHTML(p,1):''}<div class="pshtxt">${p.title?`<b class="psht">${esc(p.title)}</b>`:''}${p.text?`<p class="pshp">${nl2br(p.text)}</p>`:''}${padLinkHTML(p,1)}${p.file&&!(/^video\/|pdf$/.test(p.fileType||'')&&!padPicture(p))?padFileHTML(p,1):''}<span class="pshw">${esc(p.name)}${p.shelf?` · ${esc(p.shelf)}`:''}</span></div></div>
+   <button class="pshnav psh-prev" type="button" title="הקודם"${SHOW.i?'':' disabled'}>${IC.prev}</button><button class="pshnav psh-next" type="button" title="הבא"${SHOW.i<n-1?'':' disabled'}>${IC.next}</button>`}
+function padShowGo(d){const n=SHOW.list.length;if(!n)return;if(SHOW.auto&&d>0&&SHOW.i===n-1){SHOW.i=0}else SHOW.i=Math.max(0,Math.min(n-1,SHOW.i+d));padShowDraw()}
+function padShowAuto(){if(SHOW.auto){clearInterval(SHOW.auto);SHOW.auto=null}else SHOW.auto=setInterval(()=>padShowGo(1),7000);padShowDraw()}
+function padShowClose(){clearInterval(SHOW.auto);SHOW.auto=null;const el=document.querySelector('.padshow');if(el){el.classList.remove('on');el.innerHTML=''}}
+function padShowOpen(){return !!document.querySelector('.padshow.on')}
+document.addEventListener('keydown',e=>{if(!padShowOpen()||e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();padShowGo(1)}else if(e.key==='ArrowRight'){e.preventDefault();padShowGo(-1)}});
+function padClick(e){const t=e.target;const card=t.closest('.pc');const id=card&&card.dataset.id;
+  if(t.closest('.padadd'))return padForm(null,'');
+  if(t.closest('.padaddto'))return padForm(null,t.closest('.padaddto').dataset.shelf);
+  if(t.closest('.padplay'))return padShow();
+  if(t.closest('.padpdf'))return padPdf();
+  if(t.closest('.psh-x'))return padShowClose();
+  if(t.closest('.psh-next'))return padShowGo(1);
+  if(t.closest('.psh-prev'))return padShowGo(-1);
+  if(t.closest('.psh-auto'))return padShowAuto();
+  if(t.closest('.padfull'))return padFull();
+  if(t.closest('.pwinbtn'))return padWinners();
+  if(t.closest('.psumbtn'))return padSummary();
+  if(t.closest('.pwinx'))return padClose();
+  if(t.closest('.padgear'))return padSettingsForm();
+  if(t.closest('.padlock'))return padLogin();
+  if(t.closest('.pf-cancel'))return padClose();
+  if(t.closest('.pf-save'))return padSave();
+  if(t.closest('.ps-save'))return padSaveSettings();
+  if(t.closest('.pl-go'))return padDoLogin();
+  if(t.closest('.psw')){const ov=document.querySelector('.padov');ov.dataset.bg=t.closest('.psw').dataset.bg;ov.querySelectorAll('.psw').forEach(x=>x.classList.toggle('on',x===t.closest('.psw')));ov.querySelector('.ps-bgurl').value='';return}
+  if(!id)return;const p=PAD.posts.find(x=>x.id===id);
+  if(t.closest('.pclike')){const L=PAD.likes[id]=PAD.likes[id]||[];const i=L.indexOf(PAD_CLIENT);i<0?L.push(PAD_CLIENT):L.splice(i,1);padRender();padPost({action:'padLike',id,client:PAD_CLIENT}).catch(()=>padLoad());return}
+  if(t.closest('.pccm')){padOpenC.has(id)?padOpenC.delete(id):padOpenC.add(id);padRender();return}
+  if(t.closest('.pccs-send')){const f=t.closest('.pccf'),name=f.querySelector('.pccn').value.trim(),text=f.querySelector('.pcct').value.trim();if(!name){f.querySelector('.pccn').focus();return}if(!text)return;lsSet('ideaName',name);
+    PAD.comments.push({post:id,id:'tmp',name,text});document.activeElement.blur();padRender();padPost({action:'padComment',id,name,text}).then(()=>padLoad()).catch(()=>padLoad());return}
+  if(t.closest('.pcedit'))return padForm(p);
+  if(t.closest('.pcdel')){const card=t.closest('.pc');if(card.querySelector('.pcask'))return;card.insertAdjacentHTML('beforeend','<div class="pcask"><span>למחוק את הפוסט?</span><button class="pcyes" type="button">כן, למחוק</button><button class="pcno" type="button">לא</button></div>');return}
+  if(t.closest('.pcno')){t.closest('.pcask').remove();return}
+  if(t.closest('.pcyes')){t.closest('.pcask').remove();PAD.posts=PAD.posts.filter(x=>x.id!==id);padRender();padPost({action:'padDel',id,token:padTokens()[id]||'',editorKey:padEditorKey()}).then(()=>padLoad()).catch(e=>{alert('לא נמחק: '+e.message);padLoad()});return}}
+function padInit(){const root=document.querySelector('.pad');root.addEventListener('click',padClick);padDragInit(root);
+  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pcct')){e.preventDefault();const b=e.target.closest('.pccf').querySelector('.pccs-send');b&&b.click()}if(e.key==="Enter"&&e.target.classList.contains("pl-key"))padDoLogin()});
+  root.addEventListener('change',e=>{if(e.target.name==='pslay')document.querySelector('.ps-shw').style.opacity=e.target.value==='shelves'?1:.5});
+  padTries=0;if(PAD)padRender();padLoad();clearInterval(padTimer);padTimer=setInterval(()=>{if(!document.querySelector('.padov.on'))padLoad()},8000)}
+
+document.getElementById('app').innerHTML=padHTML();padInit();
+</script>
+</body>
+</html>
