@@ -8,5 +8,5 @@ const CLAIMS=[
 ];
 
 /* הצבעה מהטלפון: להדביק כאן את כתובת הסקריפט (מסתיימת ב-exec). ריק = מצביעים על המסך */
-const API='';
+const API='https://script.google.com/macros/s/AKfycbxLN_9ZiadHOT6n1dI_r-nGY0lqCr7NOGa0B5y75nFP1I235Ya2Xk3Zhjz62sJkXf5uow/exec';
 const ROOM='m1';

@@ -72,6 +72,7 @@ function view(id){['wait','play','end'].forEach(x=>$(x).hidden=x!==id)}
 function cast(v){if(!S.open)return;const m=mine(S.g);m[S.q]=v;keep(S.g,m);paint();
  fetch(`${API}?a=vote&room=${ROOM}&q=${S.q}&v=${v}&id=${VID}`,{mode:'no-cors'}).catch(()=>{})}
 function paint(){const q=S.q;
+ if(q===-2&&!Object.keys(mine(S.g)).length){view('wait');return}
  if(q===-2){const m=mine(S.g);let ok=0;CLAIMS.forEach((k,n)=>{if(m[n]&&m[n]===m['a'+n])ok++});$('fs').textContent=`${ok}/${CLAIMS.length}`;
   $('endp').textContent=ok>=4?'עין של בלש!':ok>=2?'לא רע בכלל. עכשיו נכיר את המלכודות':'המלכודות ניצחו הפעם. בשביל זה אנחנו כאן';view('end');$('pill').innerHTML='אמת או המצאה';return}
  if(q<0||!CLAIMS[q]){view('wait');return}
