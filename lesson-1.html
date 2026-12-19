@@ -168,6 +168,7 @@ header .home:hover{border-color:var(--gold);color:#fff}
 .timer .tb{display:flex;gap:14px}
 .timer button{border:0;background:var(--c);color:#0B1630;font:800 24px 'Heebo';padding:12px 36px;border-radius:999px;cursor:pointer}
 .timer button.sec{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.kith{margin:18px 0 10px;font-size:22px;font-weight:900;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -221,7 +222,7 @@ const SESSION=1;
 const RES=[
  {name:'מצגת המלכודות',icon:'slides',win:'deck'},
  {name:'אתרים לבדיקת מידע',icon:'list',win:'sites'},
- {name:'תיקיית תרגול',icon:'folder',url:''},
+ {name:'תיקיית תרגול',icon:'folder',win:'kits'},
  {name:'משוב',icon:'heart',url:''}
 ];
 
@@ -256,6 +257,7 @@ function copyP(b){navigator.clipboard.writeText(b.nextElementSibling.innerText).
 
 /* ===== החלונות ===== */
 const WIN={
+ kits:{t:'תיקיית תרגול',i:'folder',c:'#F2B53A',html:()=>`<p class="lead">בוחרים נושא, מעלים את המקורות ל-NotebookLM, ושואלים רק מהם.</p><h4 class="kith">תוכנית לימודים אישית (תל"א)</h4><div class="links"><a href="https://www.kolzchut.org.il/he/%D7%AA%D7%9B%D7%A0%D7%99%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D_%D7%90%D7%99%D7%A9%D7%99%D7%AA_(%D7%AA%D7%9C%22%D7%90)" target="_blank" rel="noopener"><b>תוכנית לימודים אישית (תל"א)</b><span>כל זכות</span></a><a href="https://pop.education.gov.il/special-education/teaching-learning-main/" target="_blank" rel="noopener"><b>הוראה ולמידה בחינוך המיוחד</b><span>משרד החינוך, אגף חינוך מיוחד</span></a><a href="https://pop.education.gov.il/special-education/pedagogical-guide-educational-teams/" target="_blank" rel="noopener"><b>מדריך פדגוגי לצוותים חינוכיים</b><span>משרד החינוך, אגף חינוך מיוחד</span></a></div><h4 class="kith">לקויות למידה והפרעת קשב</h4><div class="links"><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Mediniyut/Hatamot_Rezef_Lemida_May_2022.pdf" target="_blank" rel="noopener"><b>התאמות על רצף הלמידה וההיבחנות</b><span>משרד החינוך, 2022 · PDF</span></a><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Hoveret_Hafrat_Keshev2022.pdf" target="_blank" rel="noopener"><b>הפרעת קשב במערכת החינוך</b><span>משרד החינוך, 2022 · PDF</span></a><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Melakuiot_lelemida/Melakuyot_Lelemida_Meudkan_2025.pdf" target="_blank" rel="noopener"><b>התוכנית "מלקויות ללמידה"</b><span>משרד החינוך, 2025 · PDF</span></a></div><h4 class="kith">אוטיזם ועיצוב אוניברסלי</h4><div class="links"><a href="https://www.gov.il/he/departments/units/department-of-autism-spectrum-disorder" target="_blank" rel="noopener"><b>מחלקת אוטיזם</b><span>משרד הבריאות</span></a><a href="https://www.kolzchut.org.il/he/%D7%90%D7%91%D7%97%D7%95%D7%9F_%D7%90%D7%95%D7%98%D7%99%D7%96%D7%9D" target="_blank" rel="noopener"><b>אבחון אוטיזם</b><span>כל זכות</span></a><a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener"><b>עקרונות UDL 3.0 (באנגלית)</b><span>CAST</span></a></div>`},
  pause:{t:'הפסקה',i:'coffee',c:'#FB7185',html:()=>`<div class="timer"><div class="t" id="tm">15:00</div><div class="tb"><button id="tmGo" onclick="tmGo(this)">התחלה</button><button class="sec" onclick="tmReset()">מההתחלה</button></div></div>`},
  game:{t:'אמת או המצאה?',i:'mask',c:'#FF5A5F',tall:1,frame:'game-1.html'},
  deck:{t:'מלכודות של AI',i:'alert',c:'#F2B53A',tall:1,frame:'deck-1.html'},
