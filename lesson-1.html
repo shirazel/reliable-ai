@@ -145,6 +145,24 @@ header .home:hover{border-color:var(--gold);color:#fff}
 .p1 .tile:not(.big) .ic{width:72px;height:72px;border-radius:20px}.p1 .tile:not(.big) .ic svg{width:40px;height:40px}
 .p1 .tile:not(.big) b{font-size:26px}.p1 .tile:not(.big) span{font-size:17px;margin-top:2px}
 .p2 .tiles{grid-template-rows:1fr}
+/* מבנה כמו מרחבי הלמידה: בכל עמודה שורות, אחת מתחת לשנייה */
+.cols{grid-template-columns:1fr 400px 1fr}
+.col{min-height:0}
+.p1 .tiles,.p2 .tiles{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:12px}
+.p1 .tile.big,.p2 .tile.wide{grid-column:auto}
+.col .tiles .tile{flex-direction:row;justify-content:flex-start;text-align:right;gap:18px;padding:12px 22px;
+ background:radial-gradient(60% 140% at 100% 50%,color-mix(in srgb,var(--c) 24%,transparent),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,#13254A),#0F1F3E)}
+.col .tiles .tile:hover{background:radial-gradient(60% 140% at 100% 50%,color-mix(in srgb,var(--c) 34%,transparent),transparent 72%),linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#13254A),#0F1F3E)}
+.col .tiles .tile .ic{width:66px;height:66px;border-radius:18px}.col .tiles .tile .ic svg{width:36px;height:36px}
+.col .tiles .tile b{font-size:27px;margin:0}
+.col .tiles .tile span{font-size:18px;margin-top:3px}
+/* הטיל בתחתית המשאבים */
+.rocket{--c:#F2B53A;margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px;border-radius:22px;cursor:pointer;font:inherit;color:var(--text);
+ border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:radial-gradient(80% 90% at 50% 20%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),linear-gradient(160deg,#1A2B52,#10203F);box-shadow:0 0 40px -14px var(--c);transition:.2s}
+.rocket:hover{transform:translateY(-3px);box-shadow:0 0 50px -8px var(--c)}
+.rocket .ic{width:70px;height:70px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 30px -4px var(--c)}
+.rocket .ic svg{width:40px;height:40px;color:var(--c)}
+.rocket b{font-size:24px;font-weight:900}
 </style>
 </head>
 <body>
@@ -173,6 +191,7 @@ header .home:hover{border-color:var(--gold);color:#fff}
       <h2><small>משאבים</small></h2>
       <div class="res" id="res"></div>
       <div class="qs3"><div><b>1</b>מאיפה זה בא?</div><div><b>2</b>אפשר לבדוק?</div><div><b>3</b>מי אחראי?</div></div>
+      <button class="rocket" onclick="openWin('board')"><div class="ic" data-i="rocket"></div><b>העלו את תוצרי השיעור</b></button>
     </section>
 
     <!-- חלק 2 -->
@@ -197,7 +216,6 @@ const SESSION=1;
 const RES=[
  {name:'מצגת המלכודות',icon:'slides',win:'deck'},
  {name:'אתרים לבדיקת מידע',icon:'list',win:'sites'},
- {name:'לוח התוצרים',icon:'rocket',win:'board'},
  {name:'תיקיית תרגול',icon:'folder',url:''},
  {name:'משוב',icon:'heart',url:''}
 ];
