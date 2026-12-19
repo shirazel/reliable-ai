@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>מצביעים · אמת או המצאה</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1B36;--line:rgba(255,255,255,.1);--gold:#F2B53A;--green:#3DDC84;--red:#FF5A5F;--sky:#7CC8FF}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);font-family:'Heebo',sans-serif;color:#F2F3F5;direction:rtl}
+body{min-height:100vh;padding:20px 18px 40px;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-size:14px;letter-spacing:1px;color:#C9CDD4}
+.pill b{color:var(--gold)}
+.wait{text-align:center;padding:50px 10px}
+.wait img{width:180px;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 0 50px -8px var(--gold)}
+.wait h1{margin:22px 0 6px;font-size:30px;font-weight:900}
+.wait p{margin:0;font-size:18px;color:#C9CDD4}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-left:8px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.ev{position:relative;background:linear-gradient(160deg,#FFF8E6,#F1E2BD);color:#22201B;border-radius:18px;padding:26px 20px 20px;box-shadow:0 18px 40px rgba(0,0,0,.4);overflow:hidden}
+.ev::before{content:'';position:absolute;top:0;right:0;left:0;height:9px;background:repeating-linear-gradient(-45deg,var(--gold) 0 12px,#1B2A41 12px 24px)}
+.ev .claim{font-size:21px;font-weight:800;line-height:1.4}
+.ev .src{display:inline-block;margin-top:12px;background:rgba(34,32,27,.08);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;color:#4A4236}
+.stamp{position:absolute;left:50%;top:50%;font-size:58px;font-weight:900;padding:2px 22px;border:6px solid;border-radius:16px;transform:translate(-50%,-50%) rotate(-14deg);opacity:.88;mix-blend-mode:multiply;animation:slam .4s cubic-bezier(.2,1.6,.4,1)}
+.stamp.T{color:#1E8F52}.stamp.F{color:#C81E2B}
+@keyframes slam{from{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(3)}}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools a{flex:1;text-align:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#F2F3F5;border-radius:999px;padding:10px 8px;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vote button{font:inherit;font-size:26px;font-weight:900;border-radius:20px;padding:26px 8px;border:2px solid;cursor:pointer;transition:.15s}
+.vote .t{background:rgba(61,220,132,.1);border-color:rgba(61,220,132,.6);color:var(--green)}
+.vote .f{background:rgba(255,90,95,.1);border-color:rgba(255,90,95,.6);color:var(--red)}
+.vote .t.sel{background:var(--green);color:#06251A;box-shadow:0 0 30px -6px var(--green)}
+.vote .f.sel{background:var(--red);color:#2A0508;box-shadow:0 0 30px -6px var(--red)}
+.vote.locked button{pointer-events:none}.vote.locked button:not(.sel){opacity:.3}
+.note{text-align:center;font-size:16px;color:#C9CDD4;min-height:24px}
+.res{text-align:center;font-size:28px;font-weight:900}
+.medal{margin:10px auto 0;width:170px;height:170px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FFE6A3,var(--gold) 55%,#A9731C);color:#2B1C00;box-shadow:0 0 70px -10px var(--gold)}
+.medal b{font-size:62px;font-weight:900;line-height:1}.medal span{font-size:16px;font-weight:800}
+.sig{text-align:center;font-size:12px;color:#5E6A82;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill" id="pill">אמת או המצאה</span>
+
+  <div class="wait" id="wait"><img src="assets/det-1.jpg" alt=""><h1><span class="dot"></span>מחכים לראיה</h1><p>הראיה תופיע כאן ברגע שתעלה על המסך</p></div>
+
+  <div id="play" hidden>
+    <div class="ev"><div class="claim" id="claim"></div><span class="src" id="src"></span><div id="stamp"></div></div>
+    <div class="tools" id="tools" style="margin-top:14px"><a id="t1" target="_blank" rel="noopener">Scholar</a><a id="t2" target="_blank" rel="noopener">גוגל</a><a id="t3" target="_blank" rel="noopener">Perplexity</a></div>
+    <div class="vote" id="vote" style="margin-top:16px"><button class="t" onclick="cast('T')">אמת</button><button class="f" onclick="cast('F')">המצאה</button></div>
+    <div class="res" id="res" style="margin-top:16px"></div>
+    <div class="note" id="note" style="margin-top:10px"></div>
+  </div>
+
+  <div class="wait" id="end" hidden><div class="medal"><b id="fs">0/5</b><span>ראיות</span></div><h1>סוף החקירה</h1><p id="endp"></p></div>
+</div>
+<div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI</div>
+
+<script src="cases.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const VID=localStorage.vid||(localStorage.vid=Math.random().toString(36).slice(2,10));
+let S={q:-1},cur=-9,sending=false;
+const mine=g=>JSON.parse(localStorage['vg'+g]||'{}');
+const keep=(g,o)=>localStorage['vg'+g]=JSON.stringify(o);
+function view(id){['wait','play','end'].forEach(x=>$(x).hidden=x!==id)}
+function cast(v){if(!S.open)return;const m=mine(S.g);m[S.q]=v;keep(S.g,m);paint();
+ fetch(`${API}?a=vote&room=${ROOM}&q=${S.q}&v=${v}&id=${VID}`,{mode:'no-cors'}).catch(()=>{})}
+function paint(){const q=S.q;
+ if(q===-2){const m=mine(S.g);let ok=0;CLAIMS.forEach((k,n)=>{if(m[n]&&m[n]===m['a'+n])ok++});$('fs').textContent=`${ok}/${CLAIMS.length}`;
+  $('endp').textContent=ok>=4?'עין של בלש!':ok>=2?'לא רע בכלל. עכשיו נכיר את המלכודות':'המלכודות ניצחו הפעם. בשביל זה אנחנו כאן';view('end');$('pill').innerHTML='אמת או המצאה';return}
+ if(q<0||!CLAIMS[q]){view('wait');return}
+ const k=CLAIMS[q],m=mine(S.g),my=m[q];
+ $('pill').innerHTML=`ראיה <b>${q+1}</b> מתוך ${CLAIMS.length}`;
+ if(cur!==q){cur=q;$('claim').textContent=k.c;$('src').textContent=k.s;const e=encodeURIComponent(k.q);
+  $('t1').href='https://scholar.google.com/scholar?q='+e;$('t2').href='https://www.google.com/search?q='+e;$('t3').href='https://www.perplexity.ai/search?q='+e;$('stamp').innerHTML='';window.scrollTo(0,0)}
+ document.querySelector('.vote .t').classList.toggle('sel',my==='T');document.querySelector('.vote .f').classList.toggle('sel',my==='F');
+ $('vote').classList.toggle('locked',!S.open);$('tools').hidden=!S.open;
+ if(S.open){$('res').textContent='';$('note').textContent=my?'ההצבעה נקלטה · אפשר לשנות עד החשיפה':'חוקרים, ואז מצביעים'}
+ else if(S.ans){if(m['a'+q]!==S.ans){m['a'+q]=S.ans;keep(S.g,m)}if(!$('stamp').innerHTML)$('stamp').innerHTML=`<div class="stamp ${S.ans}">${S.ans==='T'?'אמת':'מזויף'}</div>`;
+  $('res').textContent=!my?'לא הצבעת הפעם':my===S.ans?'צדקת! 🕵️':'נפלת בפח 😅';$('res').style.color=!my?'#C9CDD4':my===S.ans?'var(--green)':'var(--red)';
+  $('note').textContent='מחכים לראיה הבאה'}
+ else $('note').textContent='';
+ view('play')}
+async function poll(){if(!API){$('wait').querySelector('h1').textContent='ההצבעה עוד לא מחוברת';$('wait').querySelector('p').textContent='';view('wait');return}
+ try{S=await(await fetch(`${API}?a=state&room=${ROOM}&_=${Date.now()}`)).json();paint()}catch(e){}}
+poll();setInterval(poll,2000);
+</script>
+</body>
+</html>
