@@ -300,7 +300,7 @@ const ROOMS=[
 function roomShow(n){const r=ROOMS[n],P=document.getElementById('roomPanel');document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
  P.style.setProperty('--c',r.c);
  P.innerHTML=`<div class="rq"><em>חדר ${n+1}</em><b>${r.q}</b></div>
- <ol class="rsteps"><li>שואלים את <a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a>, פותחים מקור אחד ובודקים: הוא באמת אומר את זה?</li><li>מעלים את המקורות ל-<a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a> ושואלים את אותה שאלה. מה השתנה?</li><li>יוצרים ב-NotebookLM <b>אינפוגרפיקה</b> או <b>קומיקס</b> (באינפוגרפיקה, בסגנון Storyboard), בודקים נתון אחד מול המקור, ו<a href="#" onclick="openWin('board');return false">מעלים ללוח התוצרים</a>.</li></ol>
+ <ol class="rsteps"><li>שואלים את <a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a> את השאלה של החדר.</li><li>פותחים מקור אחד מהתשובה ובודקים: הוא באמת אומר את זה?</li><li>כותבים בשורה של החדר ב<a href="https://docs.google.com/spreadsheets/d/1Jlvx3-OubfgoM1VNh6km_vbaeinl5hqQG8-PUtTFy8w/edit" target="_blank" rel="noopener">קובץ המשותף</a>.</li></ol>
  <div class="ra">${r.a.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${svg('book')}${x[0]}</a>`).join('')}</div>`}
 const WIN={
  rooms:{t:'תרגיל בחדרים',i:'folder',c:'#F2B53A',tall:1,html:()=>`<div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" onclick="roomShow(${n})"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div><div class="roompanel" id="roomPanel"></div>`},
@@ -334,7 +334,7 @@ const WIN={
    <div class="card" style="--k:#FB923C"><div class="n">${svg('folder')}</div><h4>העלאת מקורות</h4><p>פרק מספר, מצגת, PDF, או קישורים שבדקנו.</p></div>
    <div class="card" style="--k:#FB923C"><div class="n">${svg('check')}</div><h4>שאלות</h4><p>כל תשובה מגיעה עם מספר שמראה מאיזה קובץ היא.</p></div>
    <div class="card" style="--k:#FB923C"><div class="n">${svg('rocket')}</div><h4>יצירה לכיתה</h4><p>פודקאסט, סרטון, מפת חשיבה, בוחן או כרטיסיות.</p></div>
-  </div><div class="btns" style="margin-top:22px">${ext('https://notebooklm.google.com','לפתיחת NotebookLM')}<a class="dbtn" href="#" onclick="openWin('rooms');return false">לדלתות החדרים</a></div>`},
+  </div><div class="btns" style="margin-top:22px">${ext('https://notebooklm.google.com','לפתיחת NotebookLM')}</div>`},
  board:{t:'לוח התוצרים',i:'rocket',c:'#F2B53A',tall:1,frame:'board.html?s=1'},
  sites:{t:'אתרים לבדיקת מידע',i:'list',c:'#7CC8FF',html:()=>`<div class="links">
   <a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener"><b>Fact Check Explorer</b><span>האם הטענה כבר נבדקה על ידי גופי בדיקה</span></a>
