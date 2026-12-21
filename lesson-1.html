@@ -178,6 +178,30 @@ header .home:hover{border-color:var(--gold);color:#fff}
 .intro .chips{display:flex;gap:10px;margin-bottom:16px}.intro .chips span{font-size:17px;font-weight:700;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .intro .you{border:1.5px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:22px;padding:22px 26px;background:radial-gradient(90% 80% at 50% 0%,rgba(242,181,58,.14),transparent 70%)}
 .intro .you ol{margin:6px 0 0;padding-right:28px;font-size:28px;font-weight:800;line-height:1.9}
+.doors{display:flex;justify-content:center;align-items:flex-end;gap:44px;margin:6px auto 0;padding:0 34px;border-bottom:10px solid rgba(255,255,255,.12);width:fit-content}
+.door{position:relative;width:236px;height:310px;font-family:'Heebo',sans-serif;cursor:pointer;padding:0;border-radius:118px 118px 0 0;border:8px solid color-mix(in srgb,var(--c) 70%,#fff);border-bottom:0;
+ background:radial-gradient(80% 60% at 50% 25%,color-mix(in srgb,var(--c) 55%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,var(--c) 40%,#13254A),#0F1F3E);box-shadow:0 0 44px -10px var(--c);display:flex;flex-direction:column;align-items:center;transition:.25s}
+.door::before{content:'';position:absolute;inset:16px 16px 0;border:3px solid rgba(255,255,255,.25);border-bottom:0;border-radius:98px 98px 0 0;pointer-events:none}
+.door:hover{transform:translateY(-8px)}
+.door.on{transform:translateY(-10px);box-shadow:0 0 0 4px var(--c),0 0 60px -6px var(--c)}
+.dnum{margin-top:44px;background:#fff;color:#0B1630;font-size:32px;font-weight:900;border-radius:999px;padding:4px 26px;position:relative}
+.dsign{margin-top:34px;position:relative;background:#FFFBEA;border:3px solid #F5D25A;border-radius:14px;padding:12px 10px;width:176px;display:flex;justify-content:center;color:#2F3437;transform:rotate(-3deg);box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.door:nth-child(even) .dsign{transform:rotate(3deg)}
+.dsign::before{content:'';position:absolute;top:-30px;left:50%;width:2px;height:28px;background:rgba(255,255,255,.7)}
+.dsign b{font-size:23px;line-height:1.15;text-align:center}
+.dknob{position:absolute;left:24px;top:215px;width:20px;height:20px;border-radius:50%;background:#FFD54A;box-shadow:0 0 10px rgba(255,213,74,.7)}
+.roompanel{margin-top:22px;border:2px solid var(--c);border-radius:20px;padding:16px 22px;background:color-mix(in srgb,var(--c) 8%,#0F1F3E)}
+.roompanel:empty{display:none}
+.roompanel .rq{display:flex;align-items:center;gap:14px}
+.roompanel .rq em{font-style:normal;background:var(--c);color:#0B1630;font-weight:900;font-size:22px;border-radius:999px;padding:4px 18px;flex:0 0 auto}
+.roompanel .rq b{font-size:26px;flex:1}
+.rsteps{margin:12px 0 0;padding-right:26px;font-size:19px;line-height:1.6;color:#C9CDD4}
+.rsteps a{color:var(--c);font-weight:800}
+.roompanel .ra{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.roompanel .ra a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:18px;font-weight:700;color:var(--text);text-decoration:none;background:rgba(255,255,255,.04)}
+.roompanel .ra a:hover{border-color:var(--c)}
+.roompanel .ra svg{width:20px;height:20px;color:var(--c)}
+.dbtn{display:inline-flex;align-items:center;border-radius:999px;padding:10px 24px;font-size:19px;font-weight:800;text-decoration:none;color:#0B1630;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -266,7 +290,20 @@ function copyP(b){navigator.clipboard.writeText(b.nextElementSibling.innerText).
 
 
 /* ===== החלונות ===== */
+
+/* דלתות החדרים */
+const ROOMS=[
+ {c:'#7CC8FF',s:'הפרעת קשב',q:'אילו התאמות מומלצות בכיתה לתלמיד עם הפרעת קשב?',a:[['התאמות על רצף הלמידה וההיבחנות · משרד החינוך','https://meyda.education.gov.il/files/shefi/liikoheylemida/Mediniyut/Hatamot_Rezef_Lemida_May_2022.pdf'],['הפרעת קשב במערכת החינוך · משרד החינוך','https://meyda.education.gov.il/files/shefi/liikoheylemida/Hoveret_Hafrat_Keshev2022.pdf'],['התוכנית "מלקויות ללמידה" · משרד החינוך','https://meyda.education.gov.il/files/shefi/liikoheylemida/Melakuiot_lelemida/Melakuyot_Lelemida_Meudkan_2025.pdf']]},
+ {c:'#A78BFA',s:'תת"ח ואוטיזם',q:'מה ידוע מהמחקר על תקשורת תומכת וחליפית (תת"ח) לילדים על הרצף האוטיסטי?',a:[['מחלקת אוטיזם · משרד הבריאות','https://www.gov.il/he/departments/units/department-of-autism-spectrum-disorder'],['אבחון אוטיזם · כל זכות','https://www.kolzchut.org.il/he/%D7%90%D7%91%D7%97%D7%95%D7%9F_%D7%90%D7%95%D7%98%D7%99%D7%96%D7%9D']]},
+ {c:'#2DD4BF',s:'UDL בכיתה',q:'מה זה עיצוב אוניברסלי ללמידה (UDL) ואיך מיישמים אותו בכיתת חינוך מיוחד?',a:[['עקרונות UDL 3.0 · CAST','https://udlguidelines.cast.org/'],['הוראה ולמידה בחינוך המיוחד · משרד החינוך','https://pop.education.gov.il/special-education/teaching-learning-main/'],['מדריך פדגוגי לצוותים חינוכיים · משרד החינוך','https://pop.education.gov.il/special-education/pedagogical-guide-educational-teams/']]}
+];
+function roomShow(n){const r=ROOMS[n],P=document.getElementById('roomPanel');document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
+ P.style.setProperty('--c',r.c);
+ P.innerHTML=`<div class="rq"><em>חדר ${n+1}</em><b>${r.q}</b></div>
+ <ol class="rsteps"><li>שואלים את <a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity</a>, פותחים מקור אחד ובודקים: הוא באמת אומר את זה?</li><li>מעלים את המקורות ל-<a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a> ושואלים את אותה שאלה. מה השתנה?</li><li>כותבים בשורה של החדר ב<a href="https://docs.google.com/spreadsheets/d/1Jlvx3-OubfgoM1VNh6km_vbaeinl5hqQG8-PUtTFy8w/edit" target="_blank" rel="noopener">קובץ המשותף</a>.</li></ol>
+ <div class="ra">${r.a.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${svg('book')}${x[0]}</a>`).join('')}</div>`}
 const WIN={
+ rooms:{t:'תרגיל בחדרים',i:'folder',c:'#F2B53A',tall:1,html:()=>`<div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" onclick="roomShow(${n})"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div><div class="roompanel" id="roomPanel"></div>`},
  intro:{t:'נעים להכיר',i:'bot',c:'#F2B53A',html:()=>`<div class="intro"><div class="me"><small>מי מעבירה את ההשתלמות</small><h4>שירה רוט זליקוביץ</h4><p class="role">מומחית בטכנולוגיות בחינוך ובהוראה יצירתית עם AI</p><div class="chips"><span>גרה בחריש</span><span>עובדת במשרד החינוך</span></div><p>אחרי שנים רבות בעולמות התקשורת החזותית, הפרסום והשיווק, עברתי לעולם של טכנולוגיות בלמידה.</p><p>ואני פשוט עפה על AI, ועל הדרך שבה הוא מאפשר לנו ליצור דברים שפעם נראו בלתי אפשריים.</p></div><div class="you"><small>ועכשיו אתם</small><ol><li>השם שלי</li><li>המסגרת שלי</li><li>מה התפקיד שלי</li></ol></div></div>`},
  kits:{t:'תיקיית תרגול',i:'folder',c:'#F2B53A',html:()=>`<p class="lead">בוחרים נושא, מעלים את המקורות ל-NotebookLM, ושואלים רק מהם.</p><h4 class="kith">תוכנית לימודים אישית (תל"א)</h4><div class="links"><a href="https://www.kolzchut.org.il/he/%D7%AA%D7%9B%D7%A0%D7%99%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D_%D7%90%D7%99%D7%A9%D7%99%D7%AA_(%D7%AA%D7%9C%22%D7%90)" target="_blank" rel="noopener"><b>תוכנית לימודים אישית (תל"א)</b><span>כל זכות</span></a><a href="https://pop.education.gov.il/special-education/teaching-learning-main/" target="_blank" rel="noopener"><b>הוראה ולמידה בחינוך המיוחד</b><span>משרד החינוך, אגף חינוך מיוחד</span></a><a href="https://pop.education.gov.il/special-education/pedagogical-guide-educational-teams/" target="_blank" rel="noopener"><b>מדריך פדגוגי לצוותים חינוכיים</b><span>משרד החינוך, אגף חינוך מיוחד</span></a></div><h4 class="kith">לקויות למידה והפרעת קשב</h4><div class="links"><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Mediniyut/Hatamot_Rezef_Lemida_May_2022.pdf" target="_blank" rel="noopener"><b>התאמות על רצף הלמידה וההיבחנות</b><span>משרד החינוך, 2022 · PDF</span></a><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Hoveret_Hafrat_Keshev2022.pdf" target="_blank" rel="noopener"><b>הפרעת קשב במערכת החינוך</b><span>משרד החינוך, 2022 · PDF</span></a><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Melakuiot_lelemida/Melakuyot_Lelemida_Meudkan_2025.pdf" target="_blank" rel="noopener"><b>התוכנית "מלקויות ללמידה"</b><span>משרד החינוך, 2025 · PDF</span></a></div><h4 class="kith">אוטיזם ועיצוב אוניברסלי</h4><div class="links"><a href="https://www.gov.il/he/departments/units/department-of-autism-spectrum-disorder" target="_blank" rel="noopener"><b>מחלקת אוטיזם</b><span>משרד הבריאות</span></a><a href="https://www.kolzchut.org.il/he/%D7%90%D7%91%D7%97%D7%95%D7%9F_%D7%90%D7%95%D7%98%D7%99%D7%96%D7%9D" target="_blank" rel="noopener"><b>אבחון אוטיזם</b><span>כל זכות</span></a><a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener"><b>עקרונות UDL 3.0 (באנגלית)</b><span>CAST</span></a></div>`},
  pause:{t:'הפסקה',i:'coffee',c:'#FB7185',html:()=>`<div class="timer"><div class="t" id="tm">15:00</div><div class="tb"><button id="tmGo" onclick="tmGo(this)">התחלה</button><button class="sec" onclick="tmReset()">מההתחלה</button></div></div>`},
@@ -279,9 +316,9 @@ const WIN={
    <div class="card"><div class="n">${svg('image')}</div><h4>בדיקת תמונה</h4><p>חיפוש הפוך: מאיפה התמונה הגיעה ומתי פורסמה לראשונה.</p></div>
   </div><div class="btns" style="margin-top:22px">${ext('https://scholar.google.com','Google Scholar')}${ext('https://lens.google.com','Google Lens',1)}${ext('https://tineye.com','TinEye',1)}${ext('https://toolbox.google.com/factcheck/explorer','Fact Check Explorer',1)}</div>`},
  perp:{t:'Perplexity',i:'globe',c:'#2DD4BF',html:()=>`<p class="lead">מנוע חיפוש שעונה במשפטים. ליד כל משפט יש מספר שמוביל למקור.</p>
-  <div class="ex"><small>כל חדר שואל שאלה אחרת</small>חדר 1: התאמות בכיתה לתלמיד עם הפרעת קשב · חדר 2: תת"ח לילדים על הרצף · חדר 3: UDL בכיתת חינוך מיוחד. השאלה המלאה בשורה של החדר בקובץ.</div>
+  <div class="ex"><small>כל חדר שואל שאלה אחרת</small>נכנסים לדלת של החדר ומוצאים שם את השאלה ואת המקורות.</div>
   <div class="ex"><small>התרגיל בחדרים</small>לבחור את מקור מספר 3, לפתוח אותו ולבדוק: האם הוא באמת אומר את מה שכתוב בתשובה? כותבים בשורה של החדר בקובץ המשותף.</div>
-  <div class="btns">${ext('https://www.perplexity.ai','לפתיחת Perplexity')}${ext('https://docs.google.com/spreadsheets/d/1Jlvx3-OubfgoM1VNh6km_vbaeinl5hqQG8-PUtTFy8w/edit','הקובץ המשותף')}</div>`},
+  <div class="btns">${ext('https://www.perplexity.ai','לפתיחת Perplexity')}${ext('https://docs.google.com/spreadsheets/d/1Jlvx3-OubfgoM1VNh6km_vbaeinl5hqQG8-PUtTFy8w/edit','הקובץ המשותף')}<a class="dbtn" href="#" onclick="openWin('rooms');return false">לדלתות החדרים</a></div>`},
  cons:{t:'Consensus',i:'cap',c:'#A78BFA',html:()=>`<p class="lead">שאלה אחת, ותשובה רק ממחקרים אקדמיים. רואים כמה מחקרים אומרים "כן" וכמה "לא".</p>
   ${prompt('Does homework improve academic achievement in elementary school?')}
   <div class="ex"><small>שימו לב</small>רוב המחקרים באנגלית. אפשר לשאול בעברית, אבל באנגלית מקבלים יותר תוצאות.</div>
@@ -297,7 +334,7 @@ const WIN={
    <div class="card" style="--k:#FB923C"><div class="n">${svg('folder')}</div><h4>העלאת מקורות</h4><p>פרק מספר, מצגת, PDF, או קישורים שבדקנו.</p></div>
    <div class="card" style="--k:#FB923C"><div class="n">${svg('check')}</div><h4>שאלות</h4><p>כל תשובה מגיעה עם מספר שמראה מאיזה קובץ היא.</p></div>
    <div class="card" style="--k:#FB923C"><div class="n">${svg('rocket')}</div><h4>יצירה לכיתה</h4><p>פודקאסט, סרטון, מפת חשיבה, בוחן או כרטיסיות.</p></div>
-  </div><div class="btns" style="margin-top:22px">${ext('https://notebooklm.google.com','לפתיחת NotebookLM')}</div>`},
+  </div><div class="btns" style="margin-top:22px">${ext('https://notebooklm.google.com','לפתיחת NotebookLM')}<a class="dbtn" href="#" onclick="openWin('rooms');return false">לדלתות החדרים</a></div>`},
  board:{t:'לוח התוצרים',i:'rocket',c:'#F2B53A',tall:1,frame:'board.html?s=1'},
  sites:{t:'אתרים לבדיקת מידע',i:'list',c:'#7CC8FF',html:()=>`<div class="links">
   <a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener"><b>Fact Check Explorer</b><span>האם הטענה כבר נבדקה על ידי גופי בדיקה</span></a>
