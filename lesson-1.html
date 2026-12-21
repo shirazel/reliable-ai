@@ -25,6 +25,7 @@ header .face img{width:100%;height:100%;object-fit:cover;object-position:center 
 header h1{margin:0;font-size:40px;font-weight:900;line-height:1.1}
 header p{margin:4px 0 0;font-size:19px;color:var(--muted)}
 header .home{margin-right:auto;color:#C9CDD4;text-decoration:none;font-size:17px;font-weight:700;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 20px}
+header .home.hi{background:none;font-family:inherit;cursor:pointer;color:#fff;border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
 header .home:hover{border-color:var(--gold);color:#fff}
 
 /* שלוש עמודות */
@@ -169,6 +170,14 @@ header .home:hover{border-color:var(--gold);color:#fff}
 .timer button{border:0;background:var(--c);color:#0B1630;font:800 24px 'Heebo';padding:12px 36px;border-radius:999px;cursor:pointer}
 .timer button.sec{background:transparent;color:var(--text);border:1.5px solid var(--line)}
 .kith{margin:18px 0 10px;font-size:22px;font-weight:900;color:var(--gold)}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:stretch}
+.intro small{display:block;font-size:17px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.intro .me h4{margin:0 0 6px;font-size:40px;font-weight:900}
+.intro .me .role{font-size:22px;font-weight:700;color:var(--text);margin:0 0 14px}
+.intro .me p{font-size:20px;line-height:1.55;color:#C9CDD4;margin:0 0 10px}
+.intro .chips{display:flex;gap:10px;margin-bottom:16px}.intro .chips span{font-size:17px;font-weight:700;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.intro .you{border:1.5px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:22px;padding:22px 26px;background:radial-gradient(90% 80% at 50% 0%,rgba(242,181,58,.14),transparent 70%)}
+.intro .you ol{margin:6px 0 0;padding-right:28px;font-size:28px;font-weight:800;line-height:1.9}
 </style>
 </head>
 <body>
@@ -176,7 +185,8 @@ header .home:hover{border-color:var(--gold);color:#fff}
   <header>
     <div class="face"><img src="assets/det-1.jpg" alt=""></div>
     <div><h1>מפגש 1 · מלכודות ומקורות</h1><p>כלי AI מבוססי מידע תקף ומהימן · 21.12 · פרונטלי</p></div>
-    <a class="home" href="index.html">→ למרחב</a>
+    <button class="home hi" onclick="openWin('intro')">👋 נעים להכיר</button>
+    <a class="home" href="index.html" style="margin-right:12px">→ למרחב</a>
   </header>
 
   <div class="cols">
@@ -257,6 +267,7 @@ function copyP(b){navigator.clipboard.writeText(b.nextElementSibling.innerText).
 
 /* ===== החלונות ===== */
 const WIN={
+ intro:{t:'נעים להכיר',i:'bot',c:'#F2B53A',html:()=>`<div class="intro"><div class="me"><small>מי מעבירה את ההשתלמות</small><h4>שירה רוט זליקוביץ</h4><p class="role">מומחית בטכנולוגיות בחינוך ובהוראה יצירתית עם AI</p><div class="chips"><span>גרה בחריש</span><span>עובדת במשרד החינוך</span></div><p>אחרי שנים רבות בעולמות התקשורת החזותית, הפרסום והשיווק, עברתי לעולם של טכנולוגיות בלמידה.</p><p>ואני פשוט עפה על AI, ועל הדרך שבה הוא מאפשר לנו ליצור דברים שפעם נראו בלתי אפשריים.</p></div><div class="you"><small>ועכשיו אתם</small><ol><li>השם שלי</li><li>המסגרת שלי</li><li>מה התפקיד שלי</li></ol></div></div>`},
  kits:{t:'תיקיית תרגול',i:'folder',c:'#F2B53A',html:()=>`<p class="lead">בוחרים נושא, מעלים את המקורות ל-NotebookLM, ושואלים רק מהם.</p><h4 class="kith">תוכנית לימודים אישית (תל"א)</h4><div class="links"><a href="https://www.kolzchut.org.il/he/%D7%AA%D7%9B%D7%A0%D7%99%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99%D7%9D_%D7%90%D7%99%D7%A9%D7%99%D7%AA_(%D7%AA%D7%9C%22%D7%90)" target="_blank" rel="noopener"><b>תוכנית לימודים אישית (תל"א)</b><span>כל זכות</span></a><a href="https://pop.education.gov.il/special-education/teaching-learning-main/" target="_blank" rel="noopener"><b>הוראה ולמידה בחינוך המיוחד</b><span>משרד החינוך, אגף חינוך מיוחד</span></a><a href="https://pop.education.gov.il/special-education/pedagogical-guide-educational-teams/" target="_blank" rel="noopener"><b>מדריך פדגוגי לצוותים חינוכיים</b><span>משרד החינוך, אגף חינוך מיוחד</span></a></div><h4 class="kith">לקויות למידה והפרעת קשב</h4><div class="links"><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Mediniyut/Hatamot_Rezef_Lemida_May_2022.pdf" target="_blank" rel="noopener"><b>התאמות על רצף הלמידה וההיבחנות</b><span>משרד החינוך, 2022 · PDF</span></a><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Hoveret_Hafrat_Keshev2022.pdf" target="_blank" rel="noopener"><b>הפרעת קשב במערכת החינוך</b><span>משרד החינוך, 2022 · PDF</span></a><a href="https://meyda.education.gov.il/files/shefi/liikoheylemida/Melakuiot_lelemida/Melakuyot_Lelemida_Meudkan_2025.pdf" target="_blank" rel="noopener"><b>התוכנית "מלקויות ללמידה"</b><span>משרד החינוך, 2025 · PDF</span></a></div><h4 class="kith">אוטיזם ועיצוב אוניברסלי</h4><div class="links"><a href="https://www.gov.il/he/departments/units/department-of-autism-spectrum-disorder" target="_blank" rel="noopener"><b>מחלקת אוטיזם</b><span>משרד הבריאות</span></a><a href="https://www.kolzchut.org.il/he/%D7%90%D7%91%D7%97%D7%95%D7%9F_%D7%90%D7%95%D7%98%D7%99%D7%96%D7%9D" target="_blank" rel="noopener"><b>אבחון אוטיזם</b><span>כל זכות</span></a><a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener"><b>עקרונות UDL 3.0 (באנגלית)</b><span>CAST</span></a></div>`},
  pause:{t:'הפסקה',i:'coffee',c:'#FB7185',html:()=>`<div class="timer"><div class="t" id="tm">15:00</div><div class="tb"><button id="tmGo" onclick="tmGo(this)">התחלה</button><button class="sec" onclick="tmReset()">מההתחלה</button></div></div>`},
  game:{t:'אמת או המצאה?',i:'mask',c:'#FF5A5F',tall:1,frame:'game-1.html'},
